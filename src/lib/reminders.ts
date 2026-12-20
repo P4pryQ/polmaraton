@@ -3,6 +3,8 @@
  * dlatego importy mają jawne rozszerzenia .ts i nie ma tu nic z przeglądarki.
  */
 import type { Seed, UserState } from './types'
+import { effectiveTrainings, effectiveLogs } from './model'
+import { warningSignals } from './analysis'
 
 export type Slot = 'morning' | 'evening'
 export const SLOT_TIME: Record<Slot, string> = { morning: '08:00', evening: '17:00' }
