@@ -145,6 +145,7 @@ function EditSheet({ id, initialTab, onClose, onSwitch }: { id: string; initialT
           {!NO_TIME.has(t.type) && (
             <TimeField optional label="Czas całego treningu" placeholder="h:mm:ss lub mm:ss" value={log.timeSec} onChange={(v) => L({ timeSec: v })} />
           )}
+          <EffortPicker rpe={log.rpe ?? null} feel={log.feel ?? null} onChange={L} />
           <RunCheckBox t={t} />
           <TextArea label="Notatki" rows={3} value={log.notes ?? ''} onChange={(v) => L({ notes: v })} placeholder="samopoczucie, splity…" />
           <Button variant="primary" className="w-full" onClick={onClose}>Gotowe</Button>
@@ -190,6 +191,49 @@ function CheckLine({ label, c, fmt, unit }: { label: string; c: Check; fmt: (v: 
         {rangeTxt && <span className="text-slate-500"> · plan {rangeTxt}</span>}
         {c.verdict && <span className={cx('ml-1 font-semibold', color)}>{c.verdict === 'ok' ? '✓ ' + VERDICT_TXT.ok : `${VERDICT_TXT[c.verdict]} o ${Math.round(c.diff)}${unit === 'bpm' ? '' : ' s'}`}</span>}
       </span>
+    </div>
+  )
+}
+
+// ------------------------------------------------------------------ odczucia
+const RPE_HINT: Record<number, string> = {
+  1: 'bardzo lekko', 2: 'lekko', 3: 'swobodnie', 4: 'komfortowo', 5: 'umiarkowanie',
+  6: 'wyraźny wysiłek', 7: 'ciężko', 8: 'bardzo ciężko', 9: 'prawie max', 10: 'maksymalnie',
+}
+const rpeColor = (v: number) =>
+  v <= 3 ? 'bg-emerald-500 text-emerald-950' : v <= 5 ? 'bg-lime-400 text-lime-950' : v <= 7 ? 'bg-amber-400 text-amber-950' : v <= 8 ? 'bg-orange-500 text-orange-950' : 'bg-rose-500 text-white'
+const FEELS = [
+  { v: 1, e: '😫', l: 'fatalnie' }, { v: 2, e: '😕', l: 'słabo' }, { v: 3, e: '😐', l: 'ok' }, { v: 4, e: '🙂', l: 'dobrze' }, { v: 5, e: '😄', l: 'świetnie' },
+]
+
+/** Odczuwany wysiłek 1–10 i samopoczucie 1–5. Ponowne dotknięcie czyści wybór. */
+function EffortPicker({ rpe, feel, onChange }: { rpe: number | null; feel: number | null; onChange: (p: { rpe?: number | null; feel?: number | null }) => void }) {
+  return (
+    <div className="space-y-3">
+      <div>
+        <Label>Wysiłek (RPE){rpe != null && <span className="ml-1 normal-case tracking-normal text-slate-300">· {rpe} – {RPE_HINT[rpe]}</span>}</Label>
+        <div className="grid grid-cols-10 gap-1">
+          {Array.from({ length: 10 }, (_, i) => i + 1).map((v) => (
+            <button key={v} type="button" aria-label={`RPE ${v}: ${RPE_HINT[v]}`} aria-pressed={rpe === v}
+              onClick={() => onChange({ rpe: rpe === v ? null : v })}
+              className={cx('h-10 rounded-lg text-sm font-bold tabular-nums', rpe === v ? rpeColor(v) : 'bg-slate-800 text-slate-300 ring-1 ring-white/5')}>
+              {v}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <Label>Samopoczucie po treningu</Label>
+        <div className="grid grid-cols-5 gap-1.5">
+          {FEELS.map((f) => (
+            <button key={f.v} type="button" aria-pressed={feel === f.v} onClick={() => onChange({ feel: feel === f.v ? null : f.v })}
+              className={cx('flex flex-col items-center rounded-xl py-1.5 text-[10px] font-semibold', feel === f.v ? 'bg-orange-500/20 text-orange-200 ring-2 ring-orange-400' : 'bg-slate-800 text-slate-400 ring-1 ring-white/5')}>
+              <span className="text-xl leading-none">{f.e}</span>
+              <span className="mt-0.5">{f.l}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }

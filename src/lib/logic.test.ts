@@ -102,3 +102,71 @@ describe('analizy', () => {
     expect(z.find((x) => x.zone === 'Z2')!.paceF34).toBe(seed.zones.zones[1].paceF34)
   })
 })
+
+// ------------------------------------------------------------------ obciążenie, podsumowanie tygodnia, wybór pory
+import { loadLevel, trainingLoad } from './analysis'
+import { buildReminder, pickSlot } from './reminders'
+import { addDays } from './model'
+
+const run = (id: string, date: string, minutes = 50): Training =>
+  ({ id, order: 0, week: 1, date, day: '', phase: '', weekType: '', type: 'Bieg spokojny', shoe: '', desc: '', intensity: '', kmPlan: null, minutes } as unknown as Training)
+
+describe('obciążenie treningowe (ACWR)', () => {
+  const today = '2026-12-20'
+  // 4 tygodnie po 30 km (co 2 dni po 10 km z kawałkiem) – równe obciążenie
+  const days = Array.from({ length: 28 }, (_, i) => addDays(today, -27 + i))
+  const even = days.filter((_, i) => i % 7 < 3).map((d, i) => run(`e${i}`, d))
+  const evenLogs = Object.fromEntries(even.map((t) => [t.id, { km: 10 }]))
+
+  it('równe tygodnie → ok. 1,0 i „w normie”', () => {
+    const l = trainingLoad(even, evenLogs, today)
+    expect(l.ratio).toBeCloseTo(1, 1)
+    expect(l.level).toBe('ok')
+  })
+  it('podwojone km w ostatnim tygodniu → za duży skok', () => {
+    const logs = { ...evenLogs }
+    for (const t of even) if (t.date! >= addDays(today, -6)) logs[t.id] = { km: 25 }
+    expect(trainingLoad(even, logs, today).level).toBe('danger')
+  })
+  it('za krótka historia → brak oceny', () => {
+    const recent = even.filter((t) => t.date! >= addDays(today, -6))
+    expect(trainingLoad(recent, evenLogs, today).level).toBe('none')
+  })
+  it('RPE × minuty decyduje, gdy jest wpisywane', () => {
+    const logs = Object.fromEntries(even.map((t) => [t.id, { km: 10, rpe: t.date! >= addDays(today, -6) ? 9 : 4 }]))
+    const l = trainingLoad(even, logs, today)
+    expect(l.ratio).toBeCloseTo(1, 1) // km równe…
+    expect(l.level).toBe('danger') // …ale wysiłek skoczył
+    expect(l.ratioRpe! > 1.5).toBe(true)
+  })
+  it('progi poziomów', () => {
+    expect(loadLevel(0.7)).toBe('low')
+    expect(loadLevel(1.2)).toBe('ok')
+    expect(loadLevel(1.4)).toBe('high')
+    expect(loadLevel(1.6)).toBe('danger')
+  })
+})
+
+describe('wybór pory powiadomienia', () => {
+  const T = '2026-12-20'
+  const prefs = { morning: true, evening: true, weekly: true, tz: 'Europe/Warsaw' }
+  it('7:45 → rano, czekaj 15 min', () => expect(pickSlot(7 * 60 + 45, false, prefs, {}, T)).toEqual({ slot: 'morning', waitMin: 15 }))
+  it('6:45 → za wcześnie', () => expect(pickSlot(6 * 60 + 45, false, prefs, {}, T)).toBeNull())
+  it('8:30 po wysłaniu → nic', () => expect(pickSlot(8 * 60 + 30, false, prefs, { morning: T }, T)).toBeNull())
+  it('niedziela 18:45 → podsumowanie, nie spóźnione 17:00', () =>
+    expect(pickSlot(18 * 60 + 45, true, prefs, {}, T)).toEqual({ slot: 'weekly', waitMin: 15 }))
+  it('w tygodniu 18:45 → spóźnione 17:00, bez podsumowania', () =>
+    expect(pickSlot(18 * 60 + 45, false, prefs, { morning: T }, T)?.slot).toBe('evening'))
+  it('wyłączone podsumowanie', () => expect(pickSlot(18 * 60 + 45, true, { ...prefs, weekly: false }, { evening: T }, T)).toBeNull())
+})
+
+describe('podsumowanie tygodnia', () => {
+  it('liczy wykonane km i pokazuje następny tydzień', () => {
+    const t = seed.trainings.find((x) => x.date && x.kmPlan)!
+    const state = setLog(seed, emptyState(), t.id, { status: 'Tak', km: 7.5 })
+    const r = buildReminder('weekly', seed, state, t.date!)!
+    expect(r.title).toMatch(/7,5 km/)
+    expect(r.body).toMatch(/Następny tydzień/)
+    expect(r.url).toBe('./#podsumowanie')
+  })
+})

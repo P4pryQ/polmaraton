@@ -2,7 +2,8 @@
  * Analizy dodane ponad formuły Excela:
  *  - tempo z logu vs tempo/tętno z kolumny „Intensywność”,
  *  - sygnały ostrzegawcze (tętno spoczynkowe, HRV, ból) z arkusza Start,
- *  - testy 10 km: prognoza półmaratonu i korekta +5 s/km.
+ *  - testy 10 km: prognoza półmaratonu i korekta +5 s/km,
+ *  - obciążenie treningowe: ostatnie 7 dni względem średniej z 28 dni (ACWR).
  * Tylko importy typów – plik działa też w skrypcie powiadomień (Node).
  */
 import type { Daily, Log, Settings, Target, Training, Zone } from './types'
@@ -229,4 +230,81 @@ export function penaltyZones(zones: Zone[]): Zone[] {
 export function mainTargetId(targets: Target[], races: { targetId: string | null; name: string }[]): string | null {
   const main = races.find((r) => /główn/i.test(r.name) && r.targetId) ?? [...races].reverse().find((r) => r.targetId)
   return main?.targetId ?? targets[1]?.id ?? targets[0]?.id ?? null
+}
+
+// ------------------------------------------------------------------ obciążenie treningowe
+
+export type LoadLevel = 'none' | 'low' | 'ok' | 'high' | 'danger'
+
+export interface TrainingLoad {
+  /** km z ostatnich 7 dni (z dziś) */
+  acuteKm: number
+  /** średnia km na tydzień z ostatnich 28 dni */
+  chronicKm: number
+  /** acuteKm / chronicKm */
+  ratio: number | null
+  /** obciążenie sesji = RPE × minuty (Foster), 7 dni i średnia tygodniowa z 28 dni */
+  acuteRpe: number | null
+  chronicRpe: number | null
+  ratioRpe: number | null
+  level: LoadLevel
+  text: string
+}
+
+export const LOAD_LOW = 0.8
+export const LOAD_HIGH = 1.3
+export const LOAD_DANGER = 1.5
+
+export function loadLevel(ratio: number | null): LoadLevel {
+  if (ratio == null) return 'none'
+  if (ratio > LOAD_DANGER) return 'danger'
+  if (ratio > LOAD_HIGH) return 'high'
+  if (ratio < LOAD_LOW) return 'low'
+  return 'ok'
+}
+
+const LOAD_TEXT: Record<LoadLevel, string> = {
+  none: 'Za mało danych – potrzeba wpisów km z ok. 2 tygodni.',
+  low: 'Obciążenie niższe niż zwykle – w tygodniu odciążenia lub taperze to normalne.',
+  ok: 'Obciążenie w bezpiecznym zakresie.',
+  high: 'Obciążenie rośnie szybko – pilnuj spokojnych biegów naprawdę spokojnie.',
+  danger: 'Duży skok obciążenia – ryzyko kontuzji. Rozważ lżejszy dzień lub odpoczynek.',
+}
+
+/**
+ * ACWR: km z ostatnich 7 dni ÷ średnia tygodniowa z 28 dni. Bezpiecznie 0,8–1,3; powyżej 1,5 rośnie ryzyko kontuzji.
+ * Jeśli są wpisy RPE, liczy też obciążenie sesji (RPE × minuty) – wtedy ono decyduje o poziomie, bo uwzględnia intensywność.
+ */
+export function trainingLoad(trainings: Training[], logs: Record<string, Log>, today: string): TrainingLoad {
+  const a0 = addDaysIso(today, -6), c0 = addDaysIso(today, -27)
+  let acuteKm = 0, chronicKm = 0, acuteRpe = 0, chronicRpe = 0, rpeCount = 0
+  let firstDate = ''
+  for (const t of trainings) {
+    if (!t.date || t.date > today || t.date < c0) continue
+    const l = logs[t.id]
+    if (!l) continue
+    const km = typeof l.km === 'number' ? l.km : 0
+    const min = typeof l.timeSec === 'number' ? l.timeSec / 60 : t.minutes ?? 0
+    const sess = typeof l.rpe === 'number' && min > 0 ? l.rpe * min : 0
+    if ((km > 0 || sess > 0) && (!firstDate || t.date < firstDate)) firstDate = t.date
+    chronicKm += km
+    if (sess) { chronicRpe += sess; rpeCount++ }
+    if (t.date >= a0) { acuteKm += km; acuteRpe += sess }
+  }
+  // historia krótsza niż 14 dni albo prawie zero km – nie ma z czym porównać
+  const enough = firstDate !== '' && firstDate <= addDaysIso(today, -13) && chronicKm >= 10
+  const ratio = enough ? acuteKm / (chronicKm / 4) : null
+  const rpeOk = enough && rpeCount >= 4 && chronicRpe > 0
+  const ratioRpe = rpeOk ? acuteRpe / (chronicRpe / 4) : null
+  const level = loadLevel(ratioRpe ?? ratio)
+  return {
+    acuteKm: Math.round(acuteKm * 10) / 10,
+    chronicKm: Math.round((chronicKm / 4) * 10) / 10,
+    ratio: ratio != null ? Math.round(ratio * 100) / 100 : null,
+    acuteRpe: rpeOk ? Math.round(acuteRpe) : null,
+    chronicRpe: rpeOk ? Math.round(chronicRpe / 4) : null,
+    ratioRpe: ratioRpe != null ? Math.round(ratioRpe * 100) / 100 : null,
+    level,
+    text: LOAD_TEXT[level],
+  }
 }

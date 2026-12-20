@@ -29,6 +29,10 @@ export interface Log {
   timeSec?: number | null
   /** wynik testu 10 km / zawodów (s) */
   resultSec?: number | null
+  /** odczuwany wysiłek 1–10 (RPE) */
+  rpe?: number | null
+  /** samopoczucie po treningu 1–5 */
+  feel?: number | null
 }
 
 /** Poranny pomiar (sygnały ostrzegawcze z arkusza Start) */

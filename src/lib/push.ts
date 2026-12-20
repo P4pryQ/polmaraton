@@ -57,7 +57,7 @@ async function generateVapid(): Promise<PushFile['vapid']> {
 }
 
 function defaultFile(vapid: PushFile['vapid']): PushFile {
-  return { vapid, subscriptions: [], prefs: { morning: true, evening: true, tz: 'Europe/Warsaw' }, sent: {} }
+  return { vapid, subscriptions: [], prefs: { morning: true, evening: true, weekly: true, tz: 'Europe/Warsaw' }, sent: {} }
 }
 
 export async function loadPushFile(): Promise<PushFile | null> {

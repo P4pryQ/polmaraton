@@ -1,15 +1,15 @@
 /**
- * Wysyła przypomnienia Web Push (8:00 plan dnia, 17:00 przypomnienie o wpisie).
+ * Wysyła przypomnienia Web Push (8:00 plan dnia, 17:00 przypomnienie o wpisie, niedziela 19:00 podsumowanie tygodnia).
  * Uruchamiane przez .github/workflows/notify.yml. Dane bierze z prywatnego Gista (sekret GIST_TOKEN).
  *
  *   MODE=auto  – (harmonogram) wybiera porę wg czasu lokalnego, czeka do pełnej godziny, nie wysyła dwa razy
- *   MODE=test  – (ręcznie) od razu wysyła dzisiejszy plan albo testowy komunikat na wszystkie urządzenia
+ *   MODE=test  – (ręcznie) od razu wysyła wybraną porę (SLOT=morning|evening|weekly) albo testowy komunikat
  */
 import { readFileSync } from 'node:fs'
 import * as webpush from 'web-push'
 import { findGist, readGist, readJsonFile, writeJsonFile } from '../src/lib/gist'
 import { normalizeState } from '../src/lib/model'
-import { buildReminder, dateInTz, PUSH_FILE, SLOT_TIME, type PushFile, type Reminder, type Slot } from '../src/lib/reminders'
+import { buildReminder, dateInTz, pickSlot, PUSH_FILE, SLOT_TIME, SLOTS, type PushFile, type Reminder, type Slot } from '../src/lib/reminders'
 import type { Seed } from '../src/lib/types'
 
 const token = process.env.GIST_TOKEN
@@ -28,17 +28,7 @@ function minutesInTz(d: Date, tz: string): number {
   const n = (t: string) => Number(p.find((x) => x.type === t)?.value ?? 0)
   return n('hour') * 60 + n('minute')
 }
-const toMin = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5))
-
-/** Pora do obsłużenia teraz: do 60 min przed (czekamy) albo do 3 h po (opóźniony harmonogram GitHuba). */
-function pickSlot(nowMin: number): { slot: Slot; waitMin: number } | null {
-  for (const slot of ['morning', 'evening'] as Slot[]) {
-    const diff = toMin(SLOT_TIME[slot]) - nowMin
-    if (diff >= 0 && diff <= 60) return { slot, waitMin: diff }
-    if (diff < 0 && diff >= -180) return { slot, waitMin: 0 }
-  }
-  return null
-}
+const isSundayInTz = (d: Date, tz: string) => new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(d) === 'Sun'
 
 async function main() {
   const gistId = await findGist(token!)
@@ -51,13 +41,13 @@ async function main() {
   }
   const tz = file.prefs?.tz || 'Europe/Warsaw'
 
-  let slot: Slot = 'morning'
+  const envSlot = process.env.SLOT as Slot | undefined
+  let slot: Slot = envSlot && SLOTS.includes(envSlot) ? envSlot : 'morning'
   if (mode === 'auto') {
-    const pick = pickSlot(minutesInTz(new Date(), tz))
-    if (!pick) return console.log('Poza oknem 8:00 / 17:00 – nic do zrobienia.')
+    const now = new Date()
+    const pick = pickSlot(minutesInTz(now, tz), isSundayInTz(now, tz), file.prefs, file.sent, dateInTz(now, tz))
+    if (!pick) return console.log('Nic do wysłania o tej porze (poza oknem, wyłączone albo już wysłane).')
     slot = pick.slot
-    if (!file.prefs?.[slot]) return console.log(`Pora ${slot} wyłączona w ustawieniach.`)
-    if (file.sent?.[slot] === dateInTz(new Date(), tz)) return console.log(`Pora ${slot} już dziś wysłana.`)
     if (pick.waitMin > 0) {
       console.log(`Czekam ${pick.waitMin} min do ${SLOT_TIME[slot]}…`)
       await sleep(pick.waitMin * 60_000)

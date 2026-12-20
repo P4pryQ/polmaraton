@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
-import { Bar, Card, SectionTitle, Stat } from '../components/ui'
+import { Bar, Card, SectionTitle, Stat, cx } from '../components/ui'
 import { TimeLineChart, WeeklyKmChart, CHART_COLORS } from '../components/Charts'
-import { baselines, isEasy, HRV_DROP, RHR_DELTA } from '../lib/analysis'
+import { baselines, isEasy, trainingLoad, HRV_DROP, LOAD_DANGER, LOAD_HIGH, LOAD_LOW, RHR_DELTA, type LoadLevel, type TrainingLoad } from '../lib/analysis'
 import { weekRows } from '../lib/calc'
 import { fmtMs } from '../lib/format'
 import { mondayOf } from '../lib/model'
@@ -22,6 +22,7 @@ export function SummaryView() {
       ph: byPhase(trainings, logs, phases),
       ty: byType(trainings, logs, types),
       deload: deloadWeeks(weeks),
+      load: trainingLoad(trainings, logs, today),
     }
   }, [trainings, logs, weeks, today])
   const o = d.o
@@ -61,6 +62,9 @@ export function SummaryView() {
         <Stat label="Tygodnie odciążenia" value={d.deload} />
       </div>
 
+      <SectionTitle>Obciążenie treningowe</SectionTitle>
+      <LoadCard load={d.load} />
+
       <FormCharts />
 
       <SectionTitle>Według faz</SectionTitle>
@@ -71,6 +75,49 @@ export function SummaryView() {
 
       <p className="mt-4 px-1 text-xs text-slate-500">{seed.summary.deloadNote}</p>
     </div>
+  )
+}
+
+const LEVEL: Record<LoadLevel, { label: string; cls: string }> = {
+  none: { label: 'brak danych', cls: 'text-slate-400' },
+  low: { label: 'niskie', cls: 'text-sky-300' },
+  ok: { label: 'w normie', cls: 'text-emerald-300' },
+  high: { label: 'wysokie', cls: 'text-amber-300' },
+  danger: { label: 'za duży skok', cls: 'text-rose-300' },
+}
+const fmtRatio = (v: number | null) => (v == null ? '—' : v.toFixed(2).replace('.', ','))
+
+/** ACWR: 7 dni względem średniej z 28 dni, ze skalą 0,5–2,0 i strefą bezpieczną 0,8–1,3. */
+export function LoadCard({ load, compact }: { load: TrainingLoad; compact?: boolean }) {
+  const main = load.ratioRpe ?? load.ratio
+  const pos = (v: number) => `${Math.min(Math.max((v - 0.5) / 1.5, 0), 1) * 100}%`
+  const lv = LEVEL[load.level]
+  return (
+    <Card className={cx('p-4', load.level === 'danger' && 'ring-rose-500/40', load.level === 'high' && 'ring-amber-400/40')}>
+      <div className="flex items-end justify-between gap-3">
+        <div>
+          <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">7 dni ÷ średnia z 28 dni</div>
+          <div className={cx('text-3xl font-extrabold tabular-nums', lv.cls)}>{fmtRatio(main)}</div>
+        </div>
+        <div className={cx('text-right text-sm font-bold', lv.cls)}>{lv.label}</div>
+      </div>
+      {main != null && (
+        <div className="relative mt-3 h-2 rounded-full bg-slate-800">
+          <div className="absolute inset-y-0 rounded-full bg-emerald-500/30" style={{ left: pos(LOAD_LOW), right: `calc(100% - ${pos(LOAD_HIGH)})` }} />
+          <div className="absolute inset-y-0 rounded-full bg-amber-400/25" style={{ left: pos(LOAD_HIGH), right: `calc(100% - ${pos(LOAD_DANGER)})` }} />
+          <div className="absolute -top-1 h-4 w-1.5 -translate-x-1/2 rounded-full bg-slate-100" style={{ left: pos(main) }} />
+        </div>
+      )}
+      <p className="mt-2 text-xs text-slate-300">{load.text}</p>
+      {!compact && (
+        <div className="mt-2 space-y-0.5 text-[11px] tabular-nums text-slate-500">
+          <div>Km: {String(load.acuteKm).replace('.', ',')} w 7 dni · średnio {String(load.chronicKm).replace('.', ',')}/tydz. (ACWR {fmtRatio(load.ratio)})</div>
+          {load.ratioRpe != null && <div>Wysiłek (RPE × min): {load.acuteRpe} w 7 dni · średnio {load.chronicRpe}/tydz. (ACWR {fmtRatio(load.ratioRpe)}) – decyduje o ocenie</div>}
+          {load.ratioRpe == null && <div>Wpisuj RPE przy treningach, a ocena uwzględni też intensywność, nie tylko km.</div>}
+          <div>Bezpiecznie 0,8–1,3. Powyżej 1,5 wyraźnie rośnie ryzyko przeciążenia.</div>
+        </div>
+      )}
+    </Card>
   )
 }
 

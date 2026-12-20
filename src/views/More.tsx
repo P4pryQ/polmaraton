@@ -22,7 +22,7 @@ const ITEMS: { id: MorePage; title: string; sub: string; icon: string }[] = [
   { id: 'silownia', title: 'Siłownia', sub: 'Ćwiczenia, serie, przerwy', icon: '🏋️' },
   { id: 'buty', title: 'Buty', sub: 'Przebieg par i kiedy wymienić', icon: '👟' },
   { id: 'start', title: 'Start', sub: 'Cele, struktura, zasady', icon: '🧭' },
-  { id: 'powiadomienia', title: 'Powiadomienia', sub: 'Przypomnienia o 8:00 i 17:00', icon: '🔔' },
+  { id: 'powiadomienia', title: 'Powiadomienia', sub: 'Plan o 8:00, wpis o 17:00, podsumowanie w niedzielę', icon: '🔔' },
   { id: 'dane', title: 'Dane', sub: 'Sync (Gist), backup JSON, zmiany względem Excela', icon: '☁️' },
 ]
 
@@ -544,6 +544,7 @@ function NotificationsPage() {
   const today = todayIso()
   const morning = buildReminder('morning', seed, state, today)
   const evening = buildReminder('evening', seed, state, today)
+  const weekly = buildReminder('weekly', seed, state, today)
 
   useEffect(() => {
     if (!sync.hasToken) return
@@ -586,7 +587,7 @@ function NotificationsPage() {
       <H1>Powiadomienia</H1>
       <Intro>
         O 8:00 dostaniesz plan dnia (z ostrzeżeniem, jeśli są sygnały z porannego pomiaru), o 17:00 przypomnienie – tylko gdy dzisiejszy trening
-        nie ma jeszcze wpisu. Wysyła je GitHub Actions z Twojego repozytorium, na podstawie danych z prywatnego Gista; w dni wolne nic nie przychodzi.
+        nie ma jeszcze wpisu, a w niedzielę o 19:00 podsumowanie tygodnia. Wysyła je GitHub Actions z Twojego repozytorium, na podstawie danych z prywatnego Gista; w dni wolne nic nie przychodzi.
       </Intro>
 
       <SectionTitle>Na tym urządzeniu</SectionTitle>
@@ -615,10 +616,10 @@ function NotificationsPage() {
         <>
           <SectionTitle>Godziny</SectionTitle>
           <Card className="divide-y divide-white/5">
-            {([['morning', '8:00', 'Plan dnia'], ['evening', '17:00', 'Przypomnienie o wpisie']] as const).map(([k, h, l]) => (
+            {([['morning', '8:00', 'Plan dnia'], ['evening', '17:00', 'Przypomnienie o wpisie'], ['weekly', 'Nd 19:00', 'Podsumowanie tygodnia']] as const).map(([k, h, l]) => (
               <label key={k} className="flex items-center justify-between gap-3 p-4">
                 <span><b className="text-slate-100">{h}</b> <span className="text-sm text-slate-400">· {l}</span></span>
-                <input type="checkbox" className="h-5 w-5 accent-orange-500" checked={file.prefs[k]} disabled={busy}
+                <input type="checkbox" className="h-5 w-5 accent-orange-500" checked={file.prefs[k] !== false} disabled={busy}
                   onChange={(e) => run(async () => setFile(await setPrefs({ [k]: e.target.checked })))} />
               </label>
             ))}
@@ -629,7 +630,7 @@ function NotificationsPage() {
 
       <SectionTitle>Dzisiejsze treści</SectionTitle>
       <div className="space-y-2">
-        {[['8:00', morning], ['17:00', evening]].map(([h, m]) => {
+        {[['8:00', morning], ['17:00', evening], ['Niedziela 19:00 (stan na dziś)', weekly]].map(([h, m]) => {
           const r = m as ReturnType<typeof buildReminder>
           return (
             <Card key={h as string} className="p-3">

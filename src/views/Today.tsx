@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Button, Card, NumberField, SectionTitle, TypeBadge, WeekTypeBadge, cx } from '../components/ui'
-import { baselines, isQuality, toEasyPatch, warningSignals, HRV_DROP, RHR_DELTA } from '../lib/analysis'
+import { baselines, isQuality, toEasyPatch, trainingLoad, warningSignals, HRV_DROP, RHR_DELTA } from '../lib/analysis'
+import { LoadCard } from './Summary'
 import { raceRows, weekRows } from '../lib/calc'
 import { useDerived } from '../lib/derived'
 import { fmtDate, fmtHms, fmtKm } from '../lib/format'
@@ -23,6 +24,7 @@ export function TodayView() {
   const tomorrows = trainings.filter((t) => t.date === tomorrow)
   const overdue = trainings.filter((t) => t.date && t.date < today && t.date >= addDays(today, -7) && t.type !== 'Mecz' && !logs[t.id]?.status)
   const alerts = warningSignals(state.daily, state.settings, today)
+  const load = useMemo(() => trainingLoad(trainings, logs, today), [trainings, logs, today])
   const qualityToday = todays.filter(isQuality)
   const nextRace = raceRows(races, targets).filter((r) => r.race.date && r.race.date >= today).sort((a, b) => (a.race.date! < b.race.date! ? -1 : 1))[0]
   const nextTest = trainings.find((t) => t.type === 'Test' && t.date && t.date >= today)
@@ -63,6 +65,10 @@ export function TodayView() {
             </Button>
           ))}
         </Card>
+      )}
+
+      {(load.level === 'high' || load.level === 'danger') && (
+        <div className="mt-4"><LoadCard load={load} compact /></div>
       )}
 
       <SectionTitle>Dziś</SectionTitle>
