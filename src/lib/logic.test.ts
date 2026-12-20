@@ -170,3 +170,47 @@ describe('podsumowanie tygodnia', () => {
     expect(r.url).toBe('./#podsumowanie')
   })
 })
+
+// ------------------------------------------------------------------ Garmin
+import { applyGarmin, RUN_TYPES } from './garmin'
+
+describe('import z Garmina', () => {
+  const t = seed.trainings.find((x) => x.date && RUN_TYPES.has(x.type) && !seed.seedLogs[x.id])!
+  const data = (over = {}) => ({
+    today: t.date!,
+    daily: { [t.date!]: { rhr: 48, hrv: 62 } },
+    activities: [
+      { id: 'a1', date: t.date!, type: 'running', km: 2, timeSec: 720, hr: 130 },
+      { id: 'a2', date: t.date!, type: 'running', km: 8, timeSec: 2400, hr: 160 },
+    ],
+    ...over,
+  })
+
+  it('uzupełnia pomiar i trening (suma km, tętno ważone czasem)', () => {
+    const r = applyGarmin(seed, emptyState(), data(), [])
+    expect(r.state.daily[t.date!]).toEqual({ rhr: 48, hrv: 62 })
+    const log = r.state.logs[t.id]
+    expect(log.km).toBe(10)
+    expect(log.timeSec).toBe(3120)
+    expect(log.hr).toBe(Math.round((130 * 720 + 160 * 2400) / 3120))
+    expect(log.status).toBeUndefined() // status zostaje dla użytkownika
+    expect(r.imported).toEqual(['a1', 'a2'])
+  })
+  it('nie nadpisuje ręcznych wpisów', () => {
+    let s = setLog(seed, emptyState(), t.id, { km: 9.5 })
+    s = setDaily(s, t.date!, { rhr: 50 })
+    const r = applyGarmin(seed, s, data(), [])
+    expect(r.state.logs[t.id].km).toBe(9.5)
+    expect(r.state.logs[t.id].hr).toBeDefined()
+    expect(r.state.daily[t.date!]).toEqual({ rhr: 50, hrv: 62 })
+  })
+  it('nie importuje drugi raz tej samej aktywności', () => {
+    const r = applyGarmin(seed, emptyState(), data({ daily: {} }), ['a1', 'a2'])
+    expect(r.state.logs[t.id]).toBeUndefined()
+  })
+  it('bieg w dniu bez treningu w planie jest pomijany', () => {
+    const r = applyGarmin(seed, emptyState(), data({ daily: {}, activities: [{ id: 'x', date: '2000-01-01', type: 'running', km: 5, timeSec: 1500, hr: 140 }] }), [])
+    expect(r.imported).toEqual([])
+    expect(r.notes[0]).toMatch(/pominięty/)
+  })
+})

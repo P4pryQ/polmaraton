@@ -6,7 +6,7 @@
  *   MODE=test  – (ręcznie) od razu wysyła wybraną porę (SLOT=morning|evening|weekly) albo testowy komunikat
  */
 import { readFileSync } from 'node:fs'
-import * as webpush from 'web-push'
+import { sendToAll } from './push-send.mts'
 import { findGist, readGist, readJsonFile, writeJsonFile } from '../src/lib/gist'
 import { normalizeState } from '../src/lib/model'
 import { buildReminder, dateInTz, pickSlot, PUSH_FILE, SLOT_TIME, SLOTS, type PushFile, type Reminder, type Slot } from '../src/lib/reminders'
@@ -64,24 +64,7 @@ async function main() {
   if (!msg) {
     console.log(`Nic do wysłania (${slot}, ${today}): dzień wolny albo trening już wpisany.`)
   } else {
-    webpush.setVapidDetails(
-      `${process.env.GITHUB_SERVER_URL ?? 'https://github.com'}/${process.env.GITHUB_REPOSITORY ?? ''}`,
-      file.vapid.publicKey,
-      file.vapid.privateKey,
-    )
-    const dead = new Set<string>()
-    let ok = 0
-    for (const s of file.subscriptions) {
-      try {
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify(msg), { TTL: 6 * 3600, urgency: 'high' })
-        ok++
-      } catch (e) {
-        const code = (e as { statusCode?: number }).statusCode
-        console.warn(`${s.device}: błąd ${code ?? ''} ${(e as Error).message}`)
-        if (code === 404 || code === 410) dead.add(s.endpoint) // subskrypcja wygasła
-      }
-    }
-    console.log(`Wysłano „${msg.title}” na ${ok}/${file.subscriptions.length} urządzeń.`)
+    const { ok, dead } = await sendToAll(file, msg)
     if (!ok && !dead.size) process.exitCode = 1
 
     // świeży odczyt przed zapisem, żeby nie nadpisać zmian z aplikacji
