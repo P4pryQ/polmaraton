@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 from zoneinfo import ZoneInfo
 
@@ -36,8 +37,16 @@ def gh(method: str, path: str, body: dict | None = None) -> dict | list:
             "Content-Type": "application/json",
         },
     )
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            sys.exit("GitHub odrzucił token (401): sekret GIST_TOKEN nie istnieje albo jest nieprawidłowy/wygasły. "
+                     "Settings → Secrets and variables → Actions → GIST_TOKEN = ten sam token co w aplikacji (Więcej → Dane), zakres „gist”.")
+        if e.code == 403:
+            sys.exit("GitHub odmówił dostępu (403): token GIST_TOKEN musi mieć zakres „gist”.")
+        raise
 
 
 def find_gist() -> str:
