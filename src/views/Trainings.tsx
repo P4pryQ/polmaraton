@@ -101,7 +101,7 @@ export function TrainingsView({ filters, setFilters }: { filters: Filters; setFi
 
   return (
     <div>
-      <div className="sticky top-[calc(env(safe-area-inset-top)+52px)] z-20 -mx-4 bg-slate-950/90 px-4 pb-2 pt-1 backdrop-blur">
+      <div className="sticky top-[calc(env(safe-area-inset-top)+52px)] z-20 -mx-4 bg-slate-950 px-4 pb-2 pt-1">
         <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           <Chip label="Tydzień" value={filters.week} onChange={set('week')}
             options={weeks.map((w) => ({ value: String(w.week), label: `Tydz. ${w.week} · ${fmtDate(w.monday)}${w.week === currentWeek ? ' (teraz)' : ''}` }))} />

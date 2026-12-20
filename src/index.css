@@ -17,3 +17,8 @@ input[type="date"] { min-height: 44px; }
 
 @keyframes slideup { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
 @keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+
+/* Systemowe „ogranicz animacje” / oszczędzanie baterii – bez animacji. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

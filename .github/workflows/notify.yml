@@ -1,0 +1,32 @@
+name: Przypomnienia o treningu
+
+on:
+  schedule:
+    # Czas UTC. Po dwa uruchomienia na porę (czas zimowy i letni w Polsce);
+    # skrypt sam wybiera właściwe, czeka do 8:00 / 17:00 i nie wysyła dwa razy.
+    - cron: '45 5,6 * * *'
+    - cron: '45 14,15 * * *'
+  workflow_dispatch: # ręcznie = testowe powiadomienie od razu
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/notify.mts
+        env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && 'test' || 'auto' }}

@@ -8,17 +8,19 @@ import { fmtDate, fmtHms, fmtMs } from '../lib/format'
 import { newId, restorePlan, restoreTraining, setConfig, setSetting, todayIso } from '../lib/model'
 import { mainTargetId, penaltyZones, testRows, TEST_PENALTY, HM } from '../lib/analysis'
 import { buildReminder, type PushFile } from '../lib/reminders'
-import { disablePush, enablePush, currentSubscription, loadPushFile, pushSupport, setPrefs, showLocal } from '../lib/push'
+import { canInstall, disablePush, enablePush, currentSubscription, loadPushFile, onInstallChange, promptInstall, pushSupport, setPrefs, showLocal } from '../lib/push'
 import { useEffect } from 'react'
+import { ShoesView } from './Shoes'
 import { seed, store, type SyncInfo } from '../lib/store'
 import type { Race, Target, Zone } from '../lib/types'
 
-export type MorePage = 'menu' | 'strefy' | 'zawody' | 'silownia' | 'start' | 'powiadomienia' | 'dane'
+export type MorePage = 'menu' | 'strefy' | 'zawody' | 'silownia' | 'start' | 'buty' | 'powiadomienia' | 'dane'
 
 const ITEMS: { id: MorePage; title: string; sub: string; icon: string }[] = [
   { id: 'strefy', title: 'Strefy', sub: 'Strefy HR, tempa i tempa docelowe', icon: '❤️' },
   { id: 'zawody', title: 'Zawody', sub: 'Daty, cele, tempo i splity', icon: '🏁' },
   { id: 'silownia', title: 'Siłownia', sub: 'Ćwiczenia, serie, przerwy', icon: '🏋️' },
+  { id: 'buty', title: 'Buty', sub: 'Przebieg par i kiedy wymienić', icon: '👟' },
   { id: 'start', title: 'Start', sub: 'Cele, struktura, zasady', icon: '🧭' },
   { id: 'powiadomienia', title: 'Powiadomienia', sub: 'Przypomnienia o 8:00 i 17:00', icon: '🔔' },
   { id: 'dane', title: 'Dane', sub: 'Sync (Gist), backup JSON, zmiany względem Excela', icon: '☁️' },
@@ -48,6 +50,7 @@ export function MoreView({ page, setPage }: { page: MorePage; setPage: (p: MoreP
       {page === 'strefy' && <ZonesPage />}
       {page === 'zawody' && <RacesPage />}
       {page === 'silownia' && <GymPage />}
+      {page === 'buty' && <><H1>Buty</H1><ShoesView /></>}
       {page === 'start' && <StartPage />}
       {page === 'powiadomienia' && <NotificationsPage />}
       {page === 'dane' && <><SyncPage /><ChangesPage /></>}
@@ -532,6 +535,8 @@ function TestsSection() {
 function NotificationsPage() {
   const { sync, state } = useDerived()
   const sup = pushSupport()
+  const [installable, setInstallable] = useState(canInstall)
+  useEffect(() => onInstallChange(() => setInstallable(canInstall())), [])
   const [file, setFile] = useState<PushFile | null>(null)
   const [endpoint, setEndpoint] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -553,6 +558,29 @@ function NotificationsPage() {
   }
   const subscribed = !!endpoint && !!file?.subscriptions.some((s) => s.endpoint === endpoint)
 
+  if (!sup.standalone) {
+    return (
+      <div>
+        <H1>Powiadomienia</H1>
+        <Card className="mt-3 space-y-3 p-4">
+          <div className="text-2xl">📲</div>
+          <p className="text-sm font-semibold text-slate-100">Powiadomienia są dostępne tylko w zainstalowanej aplikacji.</p>
+          <p className="text-xs leading-relaxed text-slate-400">
+            Zainstaluj „Półmaraton” na telefonie i otwieraj go z ikony na ekranie głównym – wtedy włączysz tu przypomnienia o 8:00 i 17:00.
+          </p>
+          {installable ? (
+            <Button variant="primary" className="w-full" onClick={() => run(async () => { if (await promptInstall()) setMsg('Zainstalowano ✓ Otwórz aplikację z ikony na ekranie głównym.') })}>
+              Zainstaluj aplikację
+            </Button>
+          ) : (
+            <p className="text-xs text-slate-400">Chrome → menu <b>⋮</b> → <b>„Zainstaluj aplikację”</b> (lub „Dodaj do ekranu głównego”).</p>
+          )}
+          {msg && <p className="text-xs text-slate-300">{msg}</p>}
+        </Card>
+      </div>
+    )
+  }
+
   return (
     <div>
       <H1>Powiadomienia</H1>
@@ -564,7 +592,7 @@ function NotificationsPage() {
       <SectionTitle>Na tym urządzeniu</SectionTitle>
       <Card className="space-y-3 p-4">
         <Step ok={sync.hasToken} text="Sync z GitHub Gist połączony" hint={!sync.hasToken ? 'Więcej → Dane → wklej token.' : undefined} />
-        {sup.ios && <Step ok={sup.standalone} text="Aplikacja dodana do ekranu głównego" hint={!sup.standalone ? 'Na iPhonie powiadomienia działają tylko z ikony na ekranie głównym (Safari → Udostępnij → Do ekranu początkowego), iOS 16.4+.' : undefined} />}
+        <Step ok text="Aplikacja zainstalowana" />
         <Step ok={sup.supported} text="Przeglądarka obsługuje powiadomienia push" />
         <Step ok={subscribed} text="Powiadomienia włączone na tym urządzeniu" />
         <div className="grid grid-cols-2 gap-2">
@@ -621,6 +649,7 @@ function NotificationsPage() {
       <Card className="space-y-2 p-4 text-[13px] leading-snug text-slate-300">
         <p>1. Repozytorium → <b>Settings → Secrets and variables → Actions → New repository secret</b>: nazwa <code className="rounded bg-slate-800 px-1 text-orange-200">GIST_TOKEN</code>, wartość: ten sam token co w Dane.</p>
         <p>2. Zakładka <b>Actions → „Przypomnienia o treningu” → Run workflow</b> – przyjdzie testowe powiadomienie.</p>
+        <p className="text-xs text-slate-500">Jeśli powiadomienia nie przychodzą: Ustawienia Androida → Aplikacje → Półmaraton (lub Chrome) → Powiadomienia włączone, a w Bateria → „Bez ograniczeń”.</p>
         <p className="text-xs text-slate-500">Harmonogram GitHuba bywa opóźniony o kilka–kilkanaście minut; skrypt startuje wcześniej i czeka do pełnej godziny.</p>
       </Card>
     </div>

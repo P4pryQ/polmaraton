@@ -9,6 +9,36 @@ const fromB64url = (s: string) => {
   return Uint8Array.from(b, (c) => c.charCodeAt(0))
 }
 
+// Chrome (Android) – systemowe okno instalacji, przechwycone, by pokazać własny przycisk „Zainstaluj”.
+type InstallEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
+let deferredInstall: InstallEvent | null = null
+const installListeners = new Set<() => void>()
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault()
+    deferredInstall = e as InstallEvent
+    installListeners.forEach((f) => f())
+  })
+  window.addEventListener('appinstalled', () => {
+    deferredInstall = null
+    installListeners.forEach((f) => f())
+  })
+}
+export const canInstall = () => !!deferredInstall
+export function onInstallChange(f: () => void) {
+  installListeners.add(f)
+  return () => void installListeners.delete(f)
+}
+export async function promptInstall(): Promise<boolean> {
+  if (!deferredInstall) return false
+  const e = deferredInstall
+  deferredInstall = null
+  await e.prompt()
+  const { outcome } = await e.userChoice
+  installListeners.forEach((f) => f())
+  return outcome === 'accepted'
+}
+
 export function pushSupport() {
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
   const ios = /iPhone|iPad|iPod/.test(ua)
@@ -51,6 +81,7 @@ export async function currentSubscription(): Promise<PushSubscription | null> {
 }
 
 export async function enablePush(): Promise<PushFile> {
+  if (!pushSupport().standalone) throw new Error('Powiadomienia działają tylko w zainstalowanej aplikacji – otwórz ją z ikony na ekranie głównym.')
   const perm = await Notification.requestPermission()
   if (perm !== 'granted') throw new Error('Brak zgody na powiadomienia w przeglądarce/systemie.')
   let file = await loadPushFile()

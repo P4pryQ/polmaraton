@@ -18,7 +18,7 @@ export function Sheet({ open, onClose, title, children, footer }: {
   if (!open) return null
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center" role="dialog" aria-modal="true">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] animate-[fade_.15s_ease-out]" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/70 animate-[fade_.15s_ease-out]" onClick={onClose} />
       <div className="relative flex max-h-[92dvh] w-full max-w-xl flex-col rounded-t-3xl bg-slate-900 ring-1 ring-white/10 shadow-2xl animate-[slideup_.2s_ease-out]">
         <div className="flex justify-center pt-2.5">
           <div className="h-1.5 w-10 rounded-full bg-slate-700" />

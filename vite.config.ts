@@ -33,6 +33,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
         navigateFallback: 'index.html',
+        // obsługa Web Push (public/push-sw.js)
+        importScripts: ['push-sw.js'],
         // API GitHuba (sync) nigdy z cache
         runtimeCaching: [],
       },

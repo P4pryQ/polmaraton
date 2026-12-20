@@ -289,10 +289,28 @@ class Store {
     await writeJsonFile(this.gist.token, id, name, data)
   }
 
-  /** Nasłuch: powrót do aplikacji / do sieci => sync; co 60 s gdy aplikacja jest na ekranie. */
+  /**
+   * Nasłuch oszczędny dla baterii: sync przy powrocie do aplikacji / do sieci (najwyżej raz na 30 s, gdy nic nie czeka)
+   * i co 5 min tylko, gdy aplikacja jest na ekranie. W tle nie działa żaden zegar.
+   */
   attachLifecycle() {
+    let tick: ReturnType<typeof setInterval> | null = null
+    let lastWake = 0
+    const periodic = () => {
+      if (this.gist.token && !this.running && navigator.onLine !== false) void this.autoSync()
+    }
     const onWake = () => {
-      if (document.visibilityState === 'visible' && this.gist.token) void this.autoSync()
+      const visible = document.visibilityState === 'visible'
+      if (!visible) {
+        if (tick) clearInterval(tick)
+        tick = null
+        return
+      }
+      if (!tick) tick = setInterval(periodic, 5 * 60_000)
+      if (!this.gist.token) return
+      if (!this.meta.dirty && Date.now() - lastWake < 30_000) return
+      lastWake = Date.now()
+      void this.autoSync()
     }
     document.addEventListener('visibilitychange', onWake)
     window.addEventListener('online', onWake)
@@ -304,10 +322,9 @@ class Store {
         this.emit()
       }
     })
-    setInterval(() => {
-      if (document.visibilityState === 'visible' && this.gist.token && !this.running && (this.status === 'ok' || this.status === 'error')) void this.autoSync()
-    }, 60_000)
-    if (this.gist.token) void this.autoSync()
+    onWake()
+    // Poproś przeglądarkę, by nie czyściła danych lokalnych przy braku miejsca.
+    void navigator.storage?.persist?.().catch(() => {})
   }
 }
 
