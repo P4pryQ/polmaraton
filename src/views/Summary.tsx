@@ -1,5 +1,10 @@
 import { useMemo } from 'react'
 import { Bar, Card, SectionTitle, Stat } from '../components/ui'
+import { TimeLineChart, WeeklyKmChart, CHART_COLORS } from '../components/Charts'
+import { baselines, isEasy, HRV_DROP, RHR_DELTA } from '../lib/analysis'
+import { weekRows } from '../lib/calc'
+import { fmtMs } from '../lib/format'
+import { mondayOf } from '../lib/model'
 import { byPhase, byType, deloadWeeks, mergeKeys, overall, type GroupRow } from '../lib/calc'
 import { useDerived } from '../lib/derived'
 import { fmtKm, fmtPct } from '../lib/format'
@@ -51,12 +56,12 @@ export function SummaryView() {
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <Stat label="Zaplanowane treningi" value={o.planned} sub="biegi + siłownia" />
-        <Stat label="Zaplanowane do dziś" value={o.plannedToDate} />
         <Stat label="Km wykonane" value={fmtKm(o.kmDone)} sub={`z ${fmtKm(o.kmPlan)} km planu`} accent="text-emerald-300" />
         <Stat label="Regeneracja" value={`${o.regenDone}/${o.regenPlanned}`} sub="zrobiona / zaplanowana" />
-        <Stat label="% Tak / zaplanowane" value={fmtPct(o.pctTak)} />
         <Stat label="Tygodnie odciążenia" value={d.deload} />
       </div>
+
+      <FormCharts />
 
       <SectionTitle>Według faz</SectionTitle>
       <div className="space-y-2">{d.ph.map((r) => <GroupCard key={r.key} r={r} />)}</div>
@@ -104,5 +109,54 @@ function Cell({ l, v, c }: { l: string; v: string | number; c?: string }) {
       <div className={`text-[13px] font-bold ${c ?? 'text-slate-100'}`}>{v}</div>
       <div className="text-[10px] text-slate-500">{l}</div>
     </div>
+  )
+}
+
+function FormCharts() {
+  const { trainings, logs, weeks, state } = useDerived()
+  const today = todayIso()
+  const rows = useMemo(() => weekRows(weeks, trainings, logs), [weeks, trainings, logs])
+  const cur = weeks.find((w) => w.monday === mondayOf(today))?.week
+  const easy = trainings.filter((t) => isEasy(t) && t.date && t.date <= today && logs[t.id])
+  const hrPts = easy.filter((t) => logs[t.id].hr).map((t) => {
+    const l = logs[t.id]
+    return { date: t.date!, y: l.hr!, sub: l.timeSec && l.km ? `${fmtMs(l.timeSec / l.km)}/km` : t.type }
+  })
+  const pacePts = easy.filter((t) => logs[t.id].timeSec && logs[t.id].km).map((t) => {
+    const l = logs[t.id]
+    return { date: t.date!, y: l.timeSec! / l.km!, sub: l.hr ? `${l.hr} bpm` : undefined }
+  })
+  const b = baselines(state.daily, state.settings, today)
+  const rhrPts = Object.entries(state.daily).filter(([, v]) => v.rhr != null).map(([d, v]) => ({ date: d, y: v.rhr! }))
+  const hrvPts = Object.entries(state.daily).filter(([, v]) => v.hrv != null).map(([d, v]) => ({ date: d, y: v.hrv! }))
+
+  return (
+    <>
+      <SectionTitle>Kilometry tygodniowo</SectionTitle>
+      <Card className="p-3"><WeeklyKmChart rows={rows} currentWeek={cur} /></Card>
+
+      <SectionTitle>Tętno na spokojnych biegach</SectionTitle>
+      <Card className="p-3">
+        <TimeLineChart points={hrPts} unit="bpm" emptyText="Wpisz średnie tętno po spokojnych biegach – spadek tętna przy podobnym tempie oznacza rosnącą formę."
+          refs={[{ y: 155, label: 'Górna granica Z2 (155)', color: CHART_COLORS.warn }]} />
+      </Card>
+
+      <SectionTitle>Tempo spokojnych biegów</SectionTitle>
+      <Card className="p-3">
+        <TimeLineChart points={pacePts} unit="/km" fmt={fmtMs} invertNote="Niżej = szybciej" emptyText="Wpisuj czas treningu i km – tempo policzy się samo." />
+      </Card>
+
+      <SectionTitle>Tętno spoczynkowe</SectionTitle>
+      <Card className="p-3">
+        <TimeLineChart points={rhrPts} unit="bpm" emptyText="Wpisuj poranne tętno na ekranie Dziś."
+          refs={b.rhr != null ? [{ y: b.rhr, label: `Baza ${Math.round(b.rhr)}` }, { y: b.rhr + RHR_DELTA, label: `Alarm +${RHR_DELTA}`, color: CHART_COLORS.warn }] : []} />
+      </Card>
+
+      <SectionTitle>HRV</SectionTitle>
+      <Card className="p-3">
+        <TimeLineChart points={hrvPts} unit="ms" emptyText="Wpisuj poranne HRV na ekranie Dziś."
+          refs={b.hrv != null ? [{ y: b.hrv, label: `Baza ${Math.round(b.hrv)}` }, { y: b.hrv * HRV_DROP, label: `Próg ${Math.round(HRV_DROP * 100)}%`, color: CHART_COLORS.warn }] : []} />
+      </Card>
+    </>
   )
 }

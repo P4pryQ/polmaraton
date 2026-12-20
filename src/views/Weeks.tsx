@@ -1,97 +1,115 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Bar, Card, WEEKTYPE_BORDER, WeekTypeBadge, cx } from '../components/ui'
-import { weekRows } from '../lib/calc'
+import { Bar, Button, Card, SelectField, TextArea, TextField, WEEKTYPE_BORDER, WeekTypeBadge, cx } from '../components/ui'
+import { weekRows, type WeekRow } from '../lib/calc'
 import { useDerived } from '../lib/derived'
 import { fmtDate, fmtKm, fmtPct } from '../lib/format'
-import { seed } from '../lib/store'
-import { mondayOf, todayIso } from '../lib/model'
+import { seed, store } from '../lib/store'
+import { applyWeekToTrainings, mondayOf, restoreWeek, setWeek, todayIso } from '../lib/model'
+import type { WeekMeta } from '../lib/types'
+
+const WEEK_TYPES = ['Budowa', 'ODCIĄŻENIE', 'TEST', 'TAPER', 'ZAWODY']
 
 export function WeeksView({ onOpenWeek }: { onOpenWeek: (week: number) => void }) {
   const { weeks, trainings, logs } = useDerived()
   const rows = useMemo(() => weekRows(weeks, trainings, logs), [weeks, trainings, logs])
   const thisMonday = mondayOf(todayIso())
   const [open, setOpen] = useState<number | null>(null)
-  const maxKm = Math.max(...rows.map((r) => r.kmPlan + r.kmMatches), 1)
 
   useEffect(() => {
     document.getElementById('week-current')?.scrollIntoView({ block: 'center' })
   }, [])
 
   return (
-    <div className="space-y-2 pt-2">
-      <p className="px-1 pb-1 text-xs leading-relaxed text-slate-400">{seed.weeksMeta.intro}</p>
-      {rows.map((r) => {
-        const w = r.meta
-        const cur = w.monday === thisMonday
-        const total = r.kmPlan + r.kmMatches
-        return (
-          <Card key={w.week} className={cx('border-l-4 p-3', WEEKTYPE_BORDER[w.weekType] ?? 'border-l-slate-700', cur && 'ring-2 ring-orange-400/60')}>
-            <div id={cur ? 'week-current' : undefined} className="flex items-center gap-2" onClick={() => setOpen(open === w.week ? null : w.week)}>
-              <div className="w-12 shrink-0">
-                <div className={cx('text-lg font-extrabold leading-none tabular-nums', cur ? 'text-orange-300' : 'text-slate-50')}>{w.week}</div>
-                <div className="text-[10px] text-slate-500">{fmtDate(w.monday)}</div>
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="flex items-center gap-1.5">
-                  <span className="truncate text-[13px] font-semibold text-slate-200">{w.focus || w.block || w.phase}</span>
-                </div>
-                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">
-                  <span>{w.phase}</span>
-                  {w.weekType && w.weekType !== 'Budowa' && <WeekTypeBadge type={w.weekType} />}
-                </div>
-              </div>
-              <div className="text-right tabular-nums">
-                <div className="text-sm font-bold text-slate-100">{fmtKm(r.kmDone)}<span className="text-slate-500">/{fmtKm(r.kmPlan)}</span></div>
-                <div className="text-[11px] text-slate-400">km · {fmtPct(r.pct)}</div>
-              </div>
-            </div>
-            {/* objętość tygodnia względem szczytu planu */}
-            <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-slate-800">
-              <div className="bg-slate-500" style={{ width: `${(r.kmPlan / maxKm) * 100}%` }} />
-              <div className="bg-rose-400/70" style={{ width: `${(r.kmMatches / maxKm) * 100}%` }} />
-            </div>
-            <div className="mt-2 grid grid-cols-4 gap-1 text-center text-[11px] tabular-nums">
-              <Mini label="Plan" v={r.planned} />
-              <Mini label="Tak" v={r.tak} c="text-emerald-300" />
-              <Mini label="Częśc." v={r.czesc} c="text-amber-300" />
-              <Mini label="Nie" v={r.nie} c="text-rose-300" />
-            </div>
-            <Bar className="mt-2" parts={[
-              { value: r.tak, className: 'bg-emerald-500' },
-              { value: r.czesc, className: 'bg-amber-400' },
-              { value: r.nie, className: 'bg-rose-500' },
-              { value: Math.max(r.planned - r.tak - r.czesc - r.nie, 0), className: 'bg-slate-700' },
-            ]} />
-            {open === w.week && (
-              <div className="mt-3 space-y-1.5 border-t border-white/5 pt-3 text-[12.5px] text-slate-300">
-                <Row k="Blok" v={w.block} />
-                <Row k="Akcent" v={w.focus} />
-                <Row k="Km plan (bez meczów)" v={`${fmtKm(r.kmPlan)} km`} />
-                <Row k="Km mecze (szac.)" v={`${fmtKm(r.kmMatches)} km`} />
-                <Row k="Razem z meczami" v={`${fmtKm(total)} km`} />
-                <Row k="Zmiana km (z meczami)" v={fmtPct(r.change, true)} />
-                {w.notes && <p className="pt-1 text-slate-400">{w.notes}</p>}
-                <button onClick={() => onOpenWeek(w.week)} className="pt-1 text-sm font-semibold text-orange-300">Pokaż treningi tygodnia →</button>
-              </div>
-            )}
-            {open !== w.week && (
-              <div className="mt-1.5 flex justify-between text-[11px] text-slate-500">
-                <span>Zmiana km: <b className={cx('tabular-nums', (r.change ?? 0) > 0.1 ? 'text-orange-300' : (r.change ?? 0) < -0.1 ? 'text-sky-300' : 'text-slate-300')}>{fmtPct(r.change, true)}</b></span>
-                <button onClick={() => onOpenWeek(w.week)} className="font-semibold text-orange-300/90">Treningi →</button>
-              </div>
-            )}
-          </Card>
-        )
-      })}
+    <div className="pt-2">
+      <p className="px-1 pb-2 text-xs leading-relaxed text-slate-400">{seed.weeksMeta.intro} Dotknij tygodnia, żeby zobaczyć szczegóły i edytować.</p>
+      <Card className="divide-y divide-white/5 overflow-hidden">
+        {rows.map((r) => (
+          <WeekLine key={r.meta.week} r={r} current={r.meta.monday === thisMonday} open={open === r.meta.week}
+            onToggle={() => setOpen(open === r.meta.week ? null : r.meta.week)} onOpenWeek={onOpenWeek} />
+        ))}
+      </Card>
     </div>
   )
 }
 
-function Mini({ label, v, c }: { label: string; v: number; c?: string }) {
+function WeekLine({ r, current, open, onToggle, onOpenWeek }: { r: WeekRow; current: boolean; open: boolean; onToggle: () => void; onOpenWeek: (w: number) => void }) {
+  const w = r.meta
+  const rest = Math.max(r.planned - r.tak - r.czesc - r.nie, 0)
   return (
-    <div className="rounded-lg bg-slate-800/60 py-1">
-      <div className={cx('text-sm font-bold', c ?? 'text-slate-100')}>{v}</div>
-      <div className="text-[10px] text-slate-500">{label}</div>
+    <div id={current ? 'week-current' : undefined} className={cx('border-l-4', WEEKTYPE_BORDER[w.weekType] ?? 'border-l-transparent', current && 'bg-orange-500/[0.06]')}>
+      <button onClick={onToggle} className="flex w-full items-center gap-3 px-3 py-2.5 text-left">
+        <div className="w-9 shrink-0 text-center">
+          <div className={cx('text-base font-extrabold leading-none tabular-nums', current ? 'text-orange-300' : 'text-slate-100')}>{w.week}</div>
+          <div className="mt-0.5 text-[10px] tabular-nums text-slate-500">{fmtDate(w.monday)}</div>
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-1.5">
+            <span className="truncate text-[13px] font-semibold text-slate-200">{w.focus || w.block || w.phase}</span>
+            {w.weekType && w.weekType !== 'Budowa' && <WeekTypeBadge type={w.weekType} />}
+          </div>
+          <Bar className="mt-1.5" parts={[
+            { value: r.tak, className: 'bg-emerald-500' },
+            { value: r.czesc, className: 'bg-amber-400' },
+            { value: r.nie, className: 'bg-rose-500' },
+            { value: rest, className: 'bg-slate-700' },
+          ]} />
+        </div>
+        <div className="w-[76px] shrink-0 text-right tabular-nums">
+          <div className="text-[13px] font-bold text-slate-100">{fmtKm(r.kmDone)}<span className="text-slate-500">/{fmtKm(r.kmPlan)}</span></div>
+          <div className="text-[10.5px] text-slate-400">{fmtPct(r.pct)} · <span className={cx((r.change ?? 0) > 0.1 ? 'text-orange-300' : (r.change ?? 0) < -0.1 ? 'text-sky-300' : '')}>{fmtPct(r.change, true)}</span></div>
+        </div>
+      </button>
+      {open && <WeekDetails r={r} onOpenWeek={onOpenWeek} />}
+    </div>
+  )
+}
+
+function WeekDetails({ r, onOpenWeek }: { r: WeekRow; onOpenWeek: (w: number) => void }) {
+  const { state } = useDerived()
+  const [edit, setEdit] = useState(false)
+  const [apply, setApply] = useState(true)
+  const w = r.meta
+  const edited = !!state.weekEdits[w.week]
+  const phases = seed.summary.phases
+  const patch = (p: Partial<WeekMeta>) =>
+    store.update((s) => {
+      let n = setWeek(seed, s, w.week, p)
+      if (apply && (p.weekType !== undefined || p.phase !== undefined)) n = applyWeekToTrainings(seed, n, { ...w, ...p })
+      return n
+    })
+
+  return (
+    <div className="space-y-2 px-3 pb-3 text-[12.5px] text-slate-300">
+      <div className="grid grid-cols-4 gap-1 text-center tabular-nums">
+        {[['Plan', r.planned, ''], ['Tak', r.tak, 'text-emerald-300'], ['Częśc.', r.czesc, 'text-amber-300'], ['Nie', r.nie, 'text-rose-300']].map(([l, v, c]) => (
+          <div key={l as string} className="rounded-lg bg-slate-800/60 py-1"><div className={cx('text-sm font-bold', (c as string) || 'text-slate-100')}>{v}</div><div className="text-[10px] text-slate-500">{l}</div></div>
+        ))}
+      </div>
+      <Row k="Faza / blok" v={`${w.phase}${w.block ? ' · ' + w.block : ''}`} />
+      <Row k="Km plan (bez meczów)" v={`${fmtKm(r.kmPlan)} km`} />
+      <Row k="Km mecze (szac.)" v={`${fmtKm(r.kmMatches)} km`} />
+      <Row k="Zmiana km (z meczami)" v={fmtPct(r.change, true)} />
+      {w.notes && <p className="text-slate-400">{w.notes}</p>}
+      <div className="flex gap-2 pt-1">
+        <Button variant="primary" className="flex-1 py-2" onClick={() => onOpenWeek(w.week)}>Treningi tygodnia →</Button>
+        <Button className="py-2" onClick={() => setEdit(!edit)}>{edit ? 'Zamknij' : 'Edytuj'}</Button>
+      </div>
+      {edit && (
+        <div className="space-y-3 rounded-xl bg-slate-800/40 p-3 ring-1 ring-white/5">
+          <div className="grid grid-cols-2 gap-2">
+            <SelectField label="Typ tygodnia" value={w.weekType || 'Budowa'} onChange={(v) => patch({ weekType: v })} options={WEEK_TYPES} />
+            <SelectField label="Faza" value={w.phase} onChange={(v) => patch({ phase: v })} options={phases} />
+          </div>
+          <label className="flex items-center gap-2 text-xs text-slate-400">
+            <input type="checkbox" className="accent-orange-500" checked={apply} onChange={(e) => setApply(e.target.checked)} />
+            Ustaw też typ tygodnia i fazę w treningach tego tygodnia
+          </label>
+          <TextField label="Blok" value={w.block} onChange={(v) => patch({ block: v })} />
+          <TextField label="Akcent tygodnia" value={w.focus} onChange={(v) => patch({ focus: v })} />
+          <TextArea label="Uwagi" rows={2} value={w.notes} onChange={(v) => patch({ notes: v })} />
+          <Button className="w-full" disabled={!edited} onClick={() => store.updateUndoable(`Tydzień ${w.week}: przywrócono z Excela`, (s) => restoreWeek(s, w.week))}>↺ Przywróć tydzień z Excela</Button>
+        </div>
+      )}
     </div>
   )
 }

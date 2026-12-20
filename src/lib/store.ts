@@ -2,7 +2,8 @@ import { useSyncExternalStore } from 'react'
 import seedJson from '../data/seed.json'
 import type { Seed, UserState } from './types'
 import { emptyState, isPristine, normalizeState } from './model'
-import { createGist, findGist, readGist, writeGist } from './gist'
+import { createGist, findGist, readGist, readJsonFile, writeGist, writeJsonFile } from './gist'
+import { describeUnit, mergeStates, sameState, stampChanges } from './merge'
 
 export const seed = seedJson as unknown as Seed
 
@@ -10,7 +11,7 @@ const K_STATE = 'hmp:state:v1'
 const K_META = 'hmp:syncmeta:v1'
 const K_GIST = 'hmp:gist:v1' // token + gistId – tylko lokalnie na urządzeniu, nigdy nie synchronizowane
 
-export type SyncStatus = 'off' | 'pending' | 'syncing' | 'ok' | 'offline' | 'error' | 'conflict'
+export type SyncStatus = 'off' | 'pending' | 'syncing' | 'ok' | 'offline' | 'error'
 
 export interface SyncInfo {
   status: SyncStatus
@@ -21,9 +22,14 @@ export interface SyncInfo {
   dirty: boolean
 }
 
+export interface Toast {
+  id: number
+  text: string
+  undo?: () => void
+}
+
 interface Meta {
   dirty: boolean
-  remoteSeen: string | null // updatedAt stanu ostatnio widzianego/wysłanego w chmurze
   lastSyncAt: string | null
 }
 interface GistSettings {
@@ -50,14 +56,17 @@ function writeJson(key: string, v: unknown) {
 export interface Snapshot {
   state: UserState
   sync: SyncInfo
+  toast: Toast | null
 }
 
 class Store {
   private state: UserState = normalizeState(readJson(K_STATE, emptyState()))
-  private meta: Meta = readJson<Meta>(K_META, { dirty: false, remoteSeen: null, lastSyncAt: null })
+  private meta: Meta = readJson<Meta>(K_META, { dirty: false, lastSyncAt: null })
   private gist: GistSettings = readJson<GistSettings>(K_GIST, { token: '', gistId: '' })
   private status: SyncStatus = 'off'
   private message = ''
+  private toast: Toast | null = null
+  private toastTimer: ReturnType<typeof setTimeout> | null = null
   private listeners = new Set<() => void>()
   private snap!: Snapshot
   private timer: ReturnType<typeof setTimeout> | null = null
@@ -78,6 +87,7 @@ class Store {
   private makeSnap() {
     this.snap = {
       state: this.state,
+      toast: this.toast,
       sync: {
         status: this.status,
         message: this.message,
@@ -103,18 +113,38 @@ class Store {
     return this.state
   }
 
-  /** Każda zmiana: natychmiast do localStorage, potem wysyłka w tle (debounce 800 ms). */
+  /** Każda zmiana: natychmiast do localStorage (ze znacznikami czasu jednostek), potem wysyłka w tle (debounce 800 ms). */
   update = (fn: (s: UserState) => UserState) => {
     const next = fn(this.state)
     if (next === this.state) return
-    this.state = { ...next, updatedAt: new Date().toISOString() }
+    const stamped = stampChanges(this.state, next)
+    this.state = { ...stamped, updatedAt: new Date().toISOString() }
     writeJson(K_STATE, this.state)
     this.meta.dirty = true
     writeJson(K_META, this.meta)
-    if (this.gist.token && this.status !== 'conflict') {
+    if (this.gist.token) {
       this.status = 'pending'
       this.schedule()
     }
+    this.emit()
+  }
+
+  /** Zmiana z możliwością cofnięcia przez kilka sekund (zamiast okienek „Czy na pewno?”). */
+  updateUndoable = (text: string, fn: (s: UserState) => UserState) => {
+    const before = this.state
+    this.update(fn)
+    if (this.state === before) return
+    this.showToast(text, () => this.update(() => ({ ...before, stamps: this.state.stamps })))
+  }
+
+  showToast(text: string, undo?: () => void) {
+    if (this.toastTimer) clearTimeout(this.toastTimer)
+    this.toast = { id: Date.now(), text, undo }
+    this.toastTimer = setTimeout(() => this.hideToast(), 6000)
+    this.emit()
+  }
+  hideToast = () => {
+    this.toast = null
     this.emit()
   }
 
@@ -122,21 +152,19 @@ class Store {
   importState(raw: unknown) {
     const obj = raw && typeof raw === 'object' && 'state' in (raw as object) ? (raw as { state: unknown }).state : raw
     const s = normalizeState(obj)
-    this.update(() => s)
+    this.updateUndoable('Zaimportowano backup', () => ({ ...s, stamps: this.state.stamps }))
   }
 
   exportPayload() {
     return { app: 'polmaraton-pwa', exportedAt: new Date().toISOString(), source: seed.source, state: this.state }
   }
 
-  private applyRemote(s: UserState) {
+  private applyLocal(s: UserState) {
     this.state = normalizeState(s)
     writeJson(K_STATE, this.state)
-    this.meta = { dirty: false, remoteSeen: this.state.updatedAt, lastSyncAt: new Date().toISOString() }
-    writeJson(K_META, this.meta)
   }
-  private markPushed() {
-    this.meta = { dirty: false, remoteSeen: this.state.updatedAt, lastSyncAt: new Date().toISOString() }
+  private markSynced() {
+    this.meta = { dirty: false, lastSyncAt: new Date().toISOString() }
     writeJson(K_META, this.meta)
   }
 
@@ -144,16 +172,12 @@ class Store {
   get gistSettings() {
     return { ...this.gist }
   }
+  get gistReady() {
+    return !!this.gist.token
+  }
   setGist(token: string, gistId: string) {
-    const changedTarget = token.trim() !== this.gist.token || gistId.trim() !== this.gist.gistId
     this.gist = { token: token.trim(), gistId: gistId.trim() }
     writeJson(K_GIST, this.gist)
-    if (changedTarget) {
-      // nowe konto/gist: nie zakładamy, że lokalne dane są już w chmurze
-      this.meta.remoteSeen = null
-      if (!isPristine(this.state)) this.meta.dirty = true
-      writeJson(K_META, this.meta)
-    }
     if (!this.gist.token) this.setStatus('off')
     else {
       this.status = 'pending'
@@ -172,12 +196,12 @@ class Store {
     this.timer = setTimeout(() => void this.autoSync(), 800)
   }
 
-  private async ensureGistId(): Promise<string> {
+  async ensureGistId(): Promise<string> {
     if (this.gist.gistId) return this.gist.gistId
     let id = await findGist(this.gist.token)
     if (!id) {
       id = await createGist(this.gist.token, this.state)
-      this.markPushed()
+      this.markSynced()
     }
     this.gist.gistId = id
     writeJson(K_GIST, this.gist)
@@ -208,31 +232,32 @@ class Store {
     }
   }
 
-  /** Inteligentny sync: pobiera, jeśli w chmurze jest nowsza wersja; wysyła, jeśli lokalnie są zmiany; wykrywa konflikt. */
-  autoSync = (): Promise<void> | void => {
-    if (this.status === 'conflict') return
-    return this.guarded(async () => {
+  /**
+   * Sync ze scalaniem: pobiera chmurę, łączy z lokalnymi danymi jednostka po jednostce (nowsza zmiana wygrywa),
+   * zapisuje wynik lokalnie i – jeśli trzeba – w chmurze. Zmiana różnych treningów na dwóch telefonach nie daje konfliktu.
+   */
+  autoSync = () =>
+    this.guarded(async () => {
       const id = await this.ensureGistId()
       const remote = await readGist(this.gist.token, id)
-      const remoteU = remote?.state?.updatedAt ?? null
-      if (!remote || remoteU === this.meta.remoteSeen) {
-        if (this.meta.dirty || !remote) {
-          await writeGist(this.gist.token, id, this.state)
-          this.markPushed()
-        } else {
-          this.meta.lastSyncAt = new Date().toISOString()
-          writeJson(K_META, this.meta)
-        }
+      if (!remote) {
+        await writeGist(this.gist.token, id, this.state)
+        this.markSynced()
         return this.setStatus('ok')
       }
-      // w chmurze jest coś nowego
-      if (!this.meta.dirty || isPristine(this.state)) {
-        this.applyRemote(remote.state)
-        return this.setStatus('ok', 'Pobrano nowszą wersję z chmury.')
-      }
-      this.setStatus('conflict', 'Zmiany są i w chmurze, i na tym urządzeniu. Wybierz: „Pobierz z chmury” albo „Wyślij do chmury”.')
+      // scalanie na aktualnym stanie (mógł się zmienić w trakcie pobierania)
+      const local = this.state
+      const { state: merged, conflicts } = mergeStates(local, remote.state, isPristine(local) ? null : this.meta.lastSyncAt)
+      if (!sameState(merged, local)) this.applyLocal(merged)
+      if (!sameState(merged, remote.state)) await writeGist(this.gist.token, id, this.state)
+      this.markSynced()
+      this.setStatus(
+        'ok',
+        conflicts.length
+          ? `Scalono. ${conflicts.length} ${conflicts.length === 1 ? 'pozycja zmieniona' : 'pozycje zmienione'} na obu urządzeniach – zostawiono nowszą wersję: ${conflicts.slice(0, 3).map(describeUnit).join(', ')}${conflicts.length > 3 ? '…' : ''}.`
+          : '',
+      )
     })
-  }
 
   /** „Pobierz z chmury” – nadpisuje lokalne dane. */
   pull = () =>
@@ -240,7 +265,8 @@ class Store {
       const id = await this.ensureGistId()
       const remote = await readGist(this.gist.token, id)
       if (!remote) return this.setStatus('ok', 'W chmurze nie ma jeszcze danych.')
-      this.applyRemote(remote.state)
+      this.applyLocal(remote.state)
+      this.markSynced()
       this.setStatus('ok', 'Pobrano dane z chmury.')
     })
 
@@ -249,27 +275,35 @@ class Store {
     this.guarded(async () => {
       const id = await this.ensureGistId()
       await writeGist(this.gist.token, id, this.state)
-      this.markPushed()
+      this.markSynced()
       this.setStatus('ok', 'Wysłano dane do chmury.')
     })
 
-  /** Nasłuch: powrót do aplikacji / do sieci => sync. */
+  // ------------------------------------------------ dodatkowe pliki w Giście (powiadomienia)
+  async readExtra<T>(name: string): Promise<T | null> {
+    const id = await this.ensureGistId()
+    return readJsonFile<T>(this.gist.token, id, name)
+  }
+  async writeExtra(name: string, data: unknown): Promise<void> {
+    const id = await this.ensureGistId()
+    await writeJsonFile(this.gist.token, id, name, data)
+  }
+
+  /** Nasłuch: powrót do aplikacji / do sieci => sync; co 60 s gdy aplikacja jest na ekranie. */
   attachLifecycle() {
     const onWake = () => {
-      if (document.visibilityState === 'visible' && this.gist.token && this.status !== 'conflict') void this.autoSync()
+      if (document.visibilityState === 'visible' && this.gist.token) void this.autoSync()
     }
     document.addEventListener('visibilitychange', onWake)
     window.addEventListener('online', onWake)
     window.addEventListener('offline', () => this.gist.token && this.setStatus('offline', 'Brak sieci – zapis lokalny.'))
     window.addEventListener('storage', (e) => {
-      // inna karta tej samej aplikacji zmieniła dane
       if (e.key === K_STATE && e.newValue) {
         this.state = normalizeState(JSON.parse(e.newValue))
         this.meta = readJson<Meta>(K_META, this.meta)
         this.emit()
       }
     })
-    // co 60 s, gdy aplikacja jest na ekranie – złap zmiany z innego urządzenia
     setInterval(() => {
       if (document.visibilityState === 'visible' && this.gist.token && !this.running && (this.status === 'ok' || this.status === 'error')) void this.autoSync()
     }, 60_000)

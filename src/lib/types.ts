@@ -25,7 +25,20 @@ export interface Log {
   km?: number | null
   hr?: number | null
   notes?: string
+  /** czas całego treningu (s) – do liczenia tempa */
+  timeSec?: number | null
+  /** wynik testu 10 km / zawodów (s) */
+  resultSec?: number | null
 }
+
+/** Poranny pomiar (sygnały ostrzegawcze z arkusza Start) */
+export interface Daily {
+  rhr?: number | null
+  hrv?: number | null
+  pain?: boolean
+}
+
+export type Settings = Record<string, number | boolean | string | null>
 
 export interface Shoe {
   id: string
@@ -88,6 +101,14 @@ export interface UserState {
   deleted: string[]
   added: Training[]
   config: ConfigOverrides
+  /** edycje arkusza Tygodnie (typ tygodnia, faza, blok, akcent, uwagi) */
+  weekEdits: Record<string, Partial<WeekMeta>>
+  /** pomiary dzienne: YYYY-MM-DD -> tętno spoczynkowe / HRV / ból */
+  daily: Record<string, Daily>
+  /** drobne ustawienia synchronizowane (bazowe HR/HRV, zastosowane korekty po testach) */
+  settings: Settings
+  /** znacznik czasu ostatniej zmiany każdej jednostki danych – do scalania między urządzeniami */
+  stamps: Record<string, string>
 }
 
 export interface Seed {

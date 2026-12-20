@@ -1,6 +1,6 @@
 {
  "source": "Plan_polmaraton_1-40.xlsx",
- "generatedAt": "2026-12-20T12:22:54",
+ "generatedAt": "2026-12-20T13:18:30",
  "start": {
   "title": "Plan pod półmaraton < 1:40 · 3.10.2027",
   "subtitle": "Wersja 2 · dopasowana do Twoich stref tętna, dat startów i Twoich butów.",
@@ -4520,7 +4520,8 @@
   },
   "r007": {
    "status": "Tak",
-   "notes": "czas: 44:31"
+   "notes": "czas: 44:31",
+   "resultSec": 2671
   },
   "r008": {
    "status": "Tak"

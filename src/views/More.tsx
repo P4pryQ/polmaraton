@@ -5,19 +5,23 @@ import {
 import { HM_KM, paceSec, raceRows } from '../lib/calc'
 import { useDerived } from '../lib/derived'
 import { fmtDate, fmtHms, fmtMs } from '../lib/format'
-import { newId, restorePlan, restoreTraining, setConfig } from '../lib/model'
+import { newId, restorePlan, restoreTraining, setConfig, setSetting, todayIso } from '../lib/model'
+import { mainTargetId, penaltyZones, testRows, TEST_PENALTY, HM } from '../lib/analysis'
+import { buildReminder, type PushFile } from '../lib/reminders'
+import { disablePush, enablePush, currentSubscription, loadPushFile, pushSupport, setPrefs, showLocal } from '../lib/push'
+import { useEffect } from 'react'
 import { seed, store, type SyncInfo } from '../lib/store'
 import type { Race, Target, Zone } from '../lib/types'
 
-export type MorePage = 'menu' | 'strefy' | 'zawody' | 'silownia' | 'start' | 'zmiany' | 'sync'
+export type MorePage = 'menu' | 'strefy' | 'zawody' | 'silownia' | 'start' | 'powiadomienia' | 'dane'
 
 const ITEMS: { id: MorePage; title: string; sub: string; icon: string }[] = [
   { id: 'strefy', title: 'Strefy', sub: 'Strefy HR, tempa i tempa docelowe', icon: '❤️' },
   { id: 'zawody', title: 'Zawody', sub: 'Daty, cele, tempo i splity', icon: '🏁' },
   { id: 'silownia', title: 'Siłownia', sub: 'Ćwiczenia, serie, przerwy', icon: '🏋️' },
   { id: 'start', title: 'Start', sub: 'Cele, struktura, zasady', icon: '🧭' },
-  { id: 'zmiany', title: 'Zmiany w planie', sub: 'Przywracanie oryginału z Excela', icon: '↺' },
-  { id: 'sync', title: 'Sync / Backup', sub: 'GitHub Gist, eksport i import JSON', icon: '☁️' },
+  { id: 'powiadomienia', title: 'Powiadomienia', sub: 'Przypomnienia o 8:00 i 17:00', icon: '🔔' },
+  { id: 'dane', title: 'Dane', sub: 'Sync (Gist), backup JSON, zmiany względem Excela', icon: '☁️' },
 ]
 
 export function MoreView({ page, setPage }: { page: MorePage; setPage: (p: MorePage) => void }) {
@@ -45,8 +49,8 @@ export function MoreView({ page, setPage }: { page: MorePage; setPage: (p: MoreP
       {page === 'zawody' && <RacesPage />}
       {page === 'silownia' && <GymPage />}
       {page === 'start' && <StartPage />}
-      {page === 'zmiany' && <ChangesPage />}
-      {page === 'sync' && <SyncPage />}
+      {page === 'powiadomienia' && <NotificationsPage />}
+      {page === 'dane' && <><SyncPage /><ChangesPage /></>}
     </div>
   )
 }
@@ -123,7 +127,7 @@ function ZonesPage() {
               </div>
             </div>
             <div className="mt-2 grid grid-cols-2 gap-2">
-              <TimeField label="Czas" value={t.timeSec} onChange={(v) => setTarget(t.id, { timeSec: v })} />
+              <TimeField label="Czas" value={t.timeSec} onChange={(v) => v != null && setTarget(t.id, { timeSec: v })} />
               {edit && <TextField label="Nazwa" value={t.label} onChange={(v) => setTarget(t.id, { label: v })} />}
             </div>
             {edit && <div className="mt-2"><TextField label="Uwagi" value={t.notes} onChange={(v) => setTarget(t.id, { notes: v })} /></div>}
@@ -133,8 +137,8 @@ function ZonesPage() {
       <Intro>Tempo = czas / {String(HM_KM).replace('.', ',')} km. Czasy celów są powiązane z zakładką Zawody (jak =Strefy!B14 w Excelu).</Intro>
 
       <div className="mt-3 grid grid-cols-2 gap-2">
-        <Button disabled={!state.config.zones} onClick={() => confirmAction('Przywrócić strefy HR z Excela?') && store.update((s) => setConfig(s, 'zones', undefined))}>↺ Strefy z Excela</Button>
-        <Button disabled={!state.config.targets} onClick={() => confirmAction('Przywrócić tempa docelowe z Excela?') && store.update((s) => setConfig(s, 'targets', undefined))}>↺ Cele z Excela</Button>
+        <Button disabled={!state.config.zones} onClick={() => store.updateUndoable('Przywrócono strefy z Excela', (s) => setConfig(s, 'zones', undefined))}>↺ Strefy z Excela</Button>
+        <Button disabled={!state.config.targets} onClick={() => store.updateUndoable('Przywrócono cele z Excela', (s) => setConfig(s, 'targets', undefined))}>↺ Cele z Excela</Button>
       </div>
 
       <SectionTitle>{seed.zones.tipsTitle}</SectionTitle>
@@ -185,10 +189,10 @@ function RacesPage() {
                 <TextField label="Nazwa" value={r.race.name} onChange={(v) => setRace(r.race.id, { name: v })} />
                 <div className="grid grid-cols-2 gap-2">
                   <TextField label="Data" type="date" value={r.race.date ?? ''} onChange={(v) => setRace(r.race.id, { date: v || null })} />
-                  <TimeField label="Cel (czas)" value={r.goalSec} onChange={(v) => setGoal(r.race, v)} />
+                  <TimeField label="Cel (czas)" value={r.goalSec} onChange={(v) => v != null && setGoal(r.race, v)} />
                 </div>
                 {r.race.targetId && <p className="text-[11px] text-slate-500">Cel jest powiązany z tabelą „Tempa docelowe” w Strefach.</p>}
-                <Button variant="danger" className="w-full" onClick={() => confirmAction('Usunąć ten start?') && store.update((s) => setConfig(s, 'races', races.filter((x) => x.id !== r.race.id)))}>Usuń start</Button>
+                <Button variant="danger" className="w-full" onClick={() => store.updateUndoable('Usunięto start', (s) => setConfig(s, 'races', races.filter((x) => x.id !== r.race.id)))}>Usuń start</Button>
               </div>
             </details>
           </Card>
@@ -196,9 +200,11 @@ function RacesPage() {
       </div>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <Button onClick={() => store.update((s) => setConfig(s, 'races', [...races, { id: newId(), name: 'Nowy start', date: null, targetId: null, goalSec: 6000 }]))}>+ Dodaj start</Button>
-        <Button disabled={!state.config.races} onClick={() => confirmAction('Przywrócić starty z Excela?') && store.update((s) => setConfig(s, 'races', undefined))}>↺ Starty z Excela</Button>
+        <Button disabled={!state.config.races} onClick={() => store.updateUndoable('Przywrócono starty z Excela', (s) => setConfig(s, 'races', undefined))}>↺ Starty z Excela</Button>
       </div>
       <Intro>{seed.races.footnote}</Intro>
+      <RaceResults />
+      <TestsSection />
       <SectionTitle>Plan startowy</SectionTitle>
       <div className="space-y-2">
         {seed.races.notes.map((n) => (
@@ -280,7 +286,7 @@ function ChangesPage() {
   const edited = seed.trainings.filter((t) => state.planEdits[t.id])
   return (
     <div>
-      <H1>Zmiany w planie</H1>
+      <SectionTitle>Zmiany w planie względem Excela</SectionTitle>
       <Intro>Dane z Excela są nienaruszone – Twoje zmiany leżą osobno i można je w każdej chwili cofnąć. Wpisy wykonania (Wykonano, km, HR, notatki) zostają przy przywracaniu planu.</Intro>
       <div className="mt-3 grid grid-cols-3 gap-2 text-center">
         <Card className="p-3"><div className="text-2xl font-extrabold text-amber-300">{edited.length}</div><div className="text-[11px] text-slate-400">zmienionych</div></Card>
@@ -288,7 +294,7 @@ function ChangesPage() {
         <Card className="p-3"><div className="text-2xl font-extrabold text-rose-300">{deleted.length}</div><div className="text-[11px] text-slate-400">usuniętych</div></Card>
       </div>
       <Button variant="danger" className="mt-3 w-full" disabled={!edited.length && !state.added.length && !deleted.length}
-        onClick={() => confirmAction('Przywrócić CAŁY plan z Excela? Zmiany, dodane i usunięte treningi zostaną cofnięte (wpisy wykonania zostają).') && store.update(restorePlan)}>
+        onClick={() => store.updateUndoable('Przywrócono cały plan z Excela', restorePlan)}>
         ↺ Przywróć cały plan z Excela
       </Button>
 
@@ -300,7 +306,7 @@ function ChangesPage() {
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">{t.day} {fmtDate(t.date)} <TypeBadge type={t.type} /></div>
               <div className="truncate text-xs text-slate-400">{t.desc}</div>
             </div>
-            <Button className="px-3 py-1.5" onClick={() => store.update((s) => restoreTraining(s, t.id))}>Przywróć</Button>
+            <Button className="px-3 py-1.5" onClick={() => store.updateUndoable('Przywrócono trening', (s) => restoreTraining(s, t.id))}>Przywróć</Button>
           </Card>
         ))}
       </div>
@@ -312,7 +318,7 @@ function ChangesPage() {
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">{t.day} {fmtDate(t.date)} <TypeBadge type={t.type} /></div>
               <div className="truncate text-xs text-amber-200/70">zmiany: {Object.keys(state.planEdits[t.id]).filter((k) => k !== 'order').join(', ')}</div>
             </div>
-            <Button className="px-3 py-1.5" onClick={() => store.update((s) => restoreTraining(s, t.id))}>Oryginał</Button>
+            <Button className="px-3 py-1.5" onClick={() => store.updateUndoable('Przywrócono oryginał', (s) => restoreTraining(s, t.id))}>Oryginał</Button>
           </Card>
         ))}
       </div>
@@ -328,7 +334,6 @@ export const SYNC_LABEL: Record<SyncInfo['status'], string> = {
   ok: 'Zsynchronizowano',
   offline: 'Offline',
   error: 'Błąd synchronizacji',
-  conflict: 'Konflikt',
 }
 export const SYNC_DOT: Record<SyncInfo['status'], string> = {
   off: 'bg-slate-500',
@@ -337,7 +342,6 @@ export const SYNC_DOT: Record<SyncInfo['status'], string> = {
   ok: 'bg-emerald-400',
   offline: 'bg-slate-400',
   error: 'bg-rose-500',
-  conflict: 'bg-rose-500 animate-pulse',
 }
 
 function SyncPage() {
@@ -360,7 +364,6 @@ function SyncPage() {
   const importJson = async (f: File) => {
     try {
       const data = JSON.parse(await f.text())
-      if (!confirmAction('Zastąpić obecne wpisy i zmiany danymi z pliku?')) return
       store.importState(data)
       setMsg('Zaimportowano backup.')
     } catch (e) {
@@ -370,14 +373,14 @@ function SyncPage() {
 
   return (
     <div>
-      <H1>Sync / Backup</H1>
+      <H1>Dane</H1>
       <Card className="mt-3 p-4">
         <div className="flex items-center gap-2">
           <span className={cx('h-2.5 w-2.5 rounded-full', SYNC_DOT[sync.status])} />
           <span className="font-semibold text-slate-100">{SYNC_LABEL[sync.status]}</span>
           {sync.dirty && sync.status !== 'off' && <span className="text-xs text-amber-300">· niewysłane zmiany</span>}
         </div>
-        {sync.message && <p className={cx('mt-1 text-xs', sync.status === 'error' || sync.status === 'conflict' ? 'text-rose-300' : 'text-slate-400')}>{sync.message}</p>}
+        {sync.message && <p className={cx('mt-1 text-xs', sync.status === 'error' ? 'text-rose-300' : 'text-slate-400')}>{sync.message}</p>}
         {sync.lastSyncAt && <p className="mt-1 text-xs text-slate-500">Ostatni sync: {new Date(sync.lastSyncAt).toLocaleString('pl-PL')}</p>}
         {sync.gistId && (
           <p className="mt-1 text-xs text-slate-500">Gist: <a className="text-orange-300 underline" href={`https://gist.github.com/${sync.gistId}`} target="_blank" rel="noreferrer">{sync.gistId.slice(0, 10)}…</a></p>
@@ -426,7 +429,212 @@ function SyncPage() {
       </Card>
 
       <SectionTitle>Jak działa sync</SectionTitle>
-      <Card className="p-4"><p className="text-xs leading-relaxed text-slate-400">{'Dane zapisują się od razu na urządzeniu (działa offline). Po każdej zmianie, z opóźnieniem ~0,8 s, wysyłają się w tle do prywatnego Gista. Po otwarciu aplikacji / powrocie do sieci pobiera się nowsza wersja z chmury. Jeśli zmiany są w obu miejscach naraz, aplikacja pokaże „Konflikt” i poprosi o wybór.'}</p></Card>
+      <Card className="p-4"><p className="text-xs leading-relaxed text-slate-400">{'Dane zapisują się od razu na urządzeniu (działa offline). Po każdej zmianie, z opóźnieniem ~0,8 s, wysyłają się w tle do prywatnego Gista; pobieranie przy starcie, po powrocie do aplikacji lub sieci i co 60 s. Zmiany z dwóch telefonów są scalane osobno dla każdego treningu, pomiaru i ustawienia – gdy ta sama rzecz zmieni się w obu miejscach, zostaje nowsza wersja (aplikacja o tym informuje). „Pobierz” i „Wyślij” nadpisują całość w jedną stronę.'}</p></Card>
+    </div>
+  )
+}
+
+// ------------------------------------------------------------------ wyniki zawodów i testy 10 km
+function RaceResults() {
+  const { trainings, logs, races, targets } = useDerived()
+  const rows = raceRows(races, targets)
+  const done = trainings.filter((t) => t.type === 'Zawody' && logs[t.id]?.resultSec)
+  if (!done.length) return null
+  return (
+    <>
+      <SectionTitle>Wyniki zawodów</SectionTitle>
+      <div className="space-y-2">
+        {done.map((t) => {
+          const res = logs[t.id].resultSec!
+          const race = rows.find((r) => r.race.date === t.date)
+          const diff = race?.goalSec != null ? res - race.goalSec : null
+          return (
+            <Card key={t.id} className="flex items-center justify-between p-3">
+              <div>
+                <div className="font-semibold text-slate-100">{race?.race.name ?? 'Zawody'} · {fmtDate(t.date, true)}</div>
+                <div className="text-xs tabular-nums text-slate-400">{fmtMs(res / HM)}/km{race?.goalSec != null && ` · cel ${fmtHms(race.goalSec)}`}</div>
+              </div>
+              <div className="text-right tabular-nums">
+                <div className="text-xl font-extrabold text-orange-300">{fmtHms(res)}</div>
+                {diff != null && <div className={cx('text-xs font-semibold', diff <= 0 ? 'text-emerald-300' : 'text-amber-300')}>{diff <= 0 ? `${fmtHms(-diff)} szybciej` : `${fmtHms(diff)} wolniej`}</div>}
+              </div>
+            </Card>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
+function TestsSection() {
+  const { trainings, logs, state, zones, targets, races } = useDerived()
+  const rows = testRows(trainings, logs, state.settings)
+  const mainId = mainTargetId(targets, races)
+  const main = targets.find((t) => t.id === mainId)
+  const penalty = Math.round(TEST_PENALTY * HM)
+  return (
+    <>
+      <SectionTitle>Testy 10 km</SectionTitle>
+      <p className="-mt-1 mb-2 px-1 text-xs leading-relaxed text-slate-400">
+        Wynik wpisujesz w treningu testowym („Wynik testu 10 km”). Prognoza półmaratonu: wzór Riegla t × (21,0975/10)^1,06.
+        Zasada z planu: wynik gorszy niż cel → tempa Z4/Z5/HM wolniej o {TEST_PENALTY} s/km.
+      </p>
+      <div className="space-y-2">
+        {rows.map((r) => (
+          <Card key={r.t.id} className="p-3">
+            <div className="flex items-baseline justify-between">
+              <span className="font-semibold text-slate-100">{fmtDate(r.t.date, true)} · tydz. {r.t.week}</span>
+              <span className="text-xs tabular-nums text-slate-400">cel {fmtMs(r.goal)}</span>
+            </div>
+            {r.result == null ? (
+              <p className="mt-1 text-xs text-slate-500">Brak wyniku.</p>
+            ) : (
+              <>
+                <div className="mt-2 grid grid-cols-3 gap-1 text-center tabular-nums">
+                  <div className="rounded-lg bg-slate-800/60 py-1.5"><div className="text-[10px] text-slate-500">Wynik</div><div className={cx('text-sm font-bold', r.met ? 'text-emerald-300' : 'text-amber-300')}>{fmtMs(r.result)}</div></div>
+                  <div className="rounded-lg bg-slate-800/60 py-1.5"><div className="text-[10px] text-slate-500">Tempo</div><div className="text-sm font-bold text-slate-100">{fmtMs(r.pace)}/km</div></div>
+                  <div className="rounded-lg bg-slate-800/60 py-1.5"><div className="text-[10px] text-slate-500">Prognoza HM</div><div className="text-sm font-bold text-orange-300">{fmtHms(r.hmPrediction)}</div></div>
+                </div>
+                {r.met ? (
+                  <div className="mt-2 text-xs text-emerald-200/90">
+                    Cel osiągnięty – tempo HM z planu jest zachowawcze.
+                    {main && r.hmPrediction != null && r.hmPrediction < main.timeSec && (
+                      <Button className="mt-2 w-full" onClick={() => store.updateUndoable('Cel główny ustawiony na prognozę', (s) =>
+                        setConfig(s, 'targets', targets.map((t) => (t.id === main.id ? { ...t, timeSec: Math.round(r.hmPrediction!) } : t))))}>
+                        Ustaw cel „{main.label}” na prognozę {fmtHms(r.hmPrediction)}
+                      </Button>
+                    )}
+                  </div>
+                ) : r.applied ? (
+                  <p className="mt-2 text-xs text-slate-400">Korekta +{TEST_PENALTY} s/km zastosowana ✓</p>
+                ) : (
+                  <div className="mt-2 text-xs text-amber-200/90">
+                    Wynik gorszy niż cel o {Math.round(r.result - r.goal)} s.
+                    <Button className="mt-2 w-full" onClick={() => store.updateUndoable(`Zastosowano +${TEST_PENALTY} s/km`, (s) => {
+                      let n = setConfig(s, 'zones', penaltyZones(zones))
+                      if (main) n = setConfig(n, 'targets', targets.map((t) => (t.id === main.id ? { ...t, timeSec: t.timeSec + penalty } : t)))
+                      return setSetting(n, `test+5:${r.t.id}`, true)
+                    })}>
+                      Zastosuj +{TEST_PENALTY} s/km (Z4, Z5{main ? `, cel HM +${fmtMs(penalty)}` : ''})
+                    </Button>
+                  </div>
+                )}
+              </>
+            )}
+          </Card>
+        ))}
+      </div>
+    </>
+  )
+}
+
+// ------------------------------------------------------------------ powiadomienia
+function NotificationsPage() {
+  const { sync, state } = useDerived()
+  const sup = pushSupport()
+  const [file, setFile] = useState<PushFile | null>(null)
+  const [endpoint, setEndpoint] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const today = todayIso()
+  const morning = buildReminder('morning', seed, state, today)
+  const evening = buildReminder('evening', seed, state, today)
+
+  useEffect(() => {
+    if (!sync.hasToken) return
+    loadPushFile().then(setFile).catch((e) => setMsg(String(e.message ?? e)))
+    currentSubscription().then((s) => setEndpoint(s?.endpoint ?? null)).catch(() => {})
+  }, [sync.hasToken])
+
+  const run = async (fn: () => Promise<void>) => {
+    setBusy(true)
+    setMsg('')
+    try { await fn() } catch (e) { setMsg(e instanceof Error ? e.message : String(e)) } finally { setBusy(false) }
+  }
+  const subscribed = !!endpoint && !!file?.subscriptions.some((s) => s.endpoint === endpoint)
+
+  return (
+    <div>
+      <H1>Powiadomienia</H1>
+      <Intro>
+        O 8:00 dostaniesz plan dnia (z ostrzeżeniem, jeśli są sygnały z porannego pomiaru), o 17:00 przypomnienie – tylko gdy dzisiejszy trening
+        nie ma jeszcze wpisu. Wysyła je GitHub Actions z Twojego repozytorium, na podstawie danych z prywatnego Gista; w dni wolne nic nie przychodzi.
+      </Intro>
+
+      <SectionTitle>Na tym urządzeniu</SectionTitle>
+      <Card className="space-y-3 p-4">
+        <Step ok={sync.hasToken} text="Sync z GitHub Gist połączony" hint={!sync.hasToken ? 'Więcej → Dane → wklej token.' : undefined} />
+        {sup.ios && <Step ok={sup.standalone} text="Aplikacja dodana do ekranu głównego" hint={!sup.standalone ? 'Na iPhonie powiadomienia działają tylko z ikony na ekranie głównym (Safari → Udostępnij → Do ekranu początkowego), iOS 16.4+.' : undefined} />}
+        <Step ok={sup.supported} text="Przeglądarka obsługuje powiadomienia push" />
+        <Step ok={subscribed} text="Powiadomienia włączone na tym urządzeniu" />
+        <div className="grid grid-cols-2 gap-2">
+          {!subscribed ? (
+            <Button variant="primary" className="col-span-2" disabled={busy || !sync.hasToken || !sup.supported}
+              onClick={() => run(async () => { const f = await enablePush(); setFile(f); setEndpoint((await currentSubscription())?.endpoint ?? null); setMsg('Włączone ✓') })}>
+              {busy ? 'Chwila…' : '🔔 Włącz powiadomienia'}
+            </Button>
+          ) : (
+            <Button variant="danger" className="col-span-2" disabled={busy}
+              onClick={() => run(async () => { setFile(await disablePush()); setEndpoint(null); setMsg('Wyłączone na tym urządzeniu.') })}>
+              Wyłącz na tym urządzeniu
+            </Button>
+          )}
+        </div>
+        {msg && <p className="text-xs text-slate-300">{msg}</p>}
+      </Card>
+
+      {file && (
+        <>
+          <SectionTitle>Godziny</SectionTitle>
+          <Card className="divide-y divide-white/5">
+            {([['morning', '8:00', 'Plan dnia'], ['evening', '17:00', 'Przypomnienie o wpisie']] as const).map(([k, h, l]) => (
+              <label key={k} className="flex items-center justify-between gap-3 p-4">
+                <span><b className="text-slate-100">{h}</b> <span className="text-sm text-slate-400">· {l}</span></span>
+                <input type="checkbox" className="h-5 w-5 accent-orange-500" checked={file.prefs[k]} disabled={busy}
+                  onChange={(e) => run(async () => setFile(await setPrefs({ [k]: e.target.checked })))} />
+              </label>
+            ))}
+          </Card>
+          <p className="mt-1 px-1 text-[11px] text-slate-500">Urządzenia: {file.subscriptions.map((s) => s.device).join(', ') || 'brak'}.</p>
+        </>
+      )}
+
+      <SectionTitle>Dzisiejsze treści</SectionTitle>
+      <div className="space-y-2">
+        {[['8:00', morning], ['17:00', evening]].map(([h, m]) => {
+          const r = m as ReturnType<typeof buildReminder>
+          return (
+            <Card key={h as string} className="p-3">
+              <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">{h as string}</div>
+              {r ? <><div className="mt-0.5 text-sm font-bold text-slate-100">{r.title}</div><div className="whitespace-pre-line text-xs text-slate-400">{r.body}</div></>
+                : <div className="mt-0.5 text-xs text-slate-500">Nic nie zostanie wysłane (dzień wolny albo wszystko wpisane).</div>}
+            </Card>
+          )
+        })}
+        <Button className="w-full" disabled={!sup.supported} onClick={() => run(async () => {
+          const r = morning ?? { title: 'Plan półmaraton', body: 'Dziś bez treningu – tak wygląda przypomnienie.' }
+          await showLocal(r.title, r.body)
+        })}>Pokaż podgląd na tym telefonie</Button>
+      </div>
+
+      <SectionTitle>Jednorazowo na GitHubie</SectionTitle>
+      <Card className="space-y-2 p-4 text-[13px] leading-snug text-slate-300">
+        <p>1. Repozytorium → <b>Settings → Secrets and variables → Actions → New repository secret</b>: nazwa <code className="rounded bg-slate-800 px-1 text-orange-200">GIST_TOKEN</code>, wartość: ten sam token co w Dane.</p>
+        <p>2. Zakładka <b>Actions → „Przypomnienia o treningu” → Run workflow</b> – przyjdzie testowe powiadomienie.</p>
+        <p className="text-xs text-slate-500">Harmonogram GitHuba bywa opóźniony o kilka–kilkanaście minut; skrypt startuje wcześniej i czeka do pełnej godziny.</p>
+      </Card>
+    </div>
+  )
+}
+
+function Step({ ok, text, hint }: { ok: boolean; text: string; hint?: string }) {
+  return (
+    <div className="flex gap-2.5">
+      <span className={cx('mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold', ok ? 'bg-emerald-500 text-emerald-950' : 'bg-slate-700 text-slate-300')}>{ok ? '✓' : '·'}</span>
+      <div>
+        <div className={cx('text-sm', ok ? 'text-slate-100' : 'text-slate-300')}>{text}</div>
+        {hint && <div className="text-xs text-slate-500">{hint}</div>}
+      </div>
     </div>
   )
 }

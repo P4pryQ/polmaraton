@@ -104,3 +104,20 @@ export async function writeGist(token: string, id: string, state: UserState): Pr
     body: JSON.stringify({ files: { [GIST_FILE]: { content: body(state) } } }),
   })
 }
+
+/** Dowolny plik JSON w tym samym Giście (np. polmaraton-push.json dla powiadomień). */
+export async function readJsonFile<T>(token: string, id: string, name: string): Promise<T | null> {
+  const g = await call<Gist>(token, `/gists/${id}`)
+  const f = g.files[name]
+  if (!f) return null
+  let content = f.content ?? ''
+  if (f.truncated && f.raw_url) content = await (await fetch(f.raw_url, { cache: 'no-store' })).text()
+  return content.trim() ? (JSON.parse(content) as T) : null
+}
+
+export async function writeJsonFile(token: string, id: string, name: string, data: unknown): Promise<void> {
+  await call<Gist>(token, `/gists/${id}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ files: { [name]: { content: JSON.stringify(data, null, 1) } } }),
+  })
+}

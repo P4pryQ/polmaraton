@@ -139,12 +139,14 @@ export function NumberField({ label, value, onChange, placeholder, decimal = tru
   )
 }
 
-/** Pole czasu h:mm:ss */
-export function TimeField({ label, value, onChange }: { label?: string; value: number | null | undefined; onChange: (sec: number) => void }) {
+/** Pole czasu h:mm:ss albo mm:ss (puste = brak, gdy optional) */
+export function TimeField({ label, value, onChange, optional, placeholder = 'h:mm:ss' }: {
+  label?: string; value: number | null | undefined; onChange: (sec: number | null) => void; optional?: boolean; placeholder?: string
+}) {
   const [text, setText] = useState(value != null ? fmtHms(value) : '')
   const [bad, setBad] = useState(false)
   useEffect(() => {
-    if (parseHms(text) !== value) setText(value != null ? fmtHms(value) : '')
+    if (parseHms(text) !== (value ?? null)) setText(value != null ? fmtHms(value) : '')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value])
   return (
@@ -154,10 +156,12 @@ export function TimeField({ label, value, onChange }: { label?: string; value: n
         className={cx(inputCls, 'tabular-nums', bad && 'ring-rose-500')}
         inputMode="numeric"
         value={text}
-        placeholder="h:mm:ss"
+        placeholder={placeholder}
         onChange={(e) => {
-          setText(e.target.value)
-          const v = parseHms(e.target.value)
+          const t = e.target.value.replace(/[^\d:]/g, '')
+          setText(t)
+          if (optional && t.trim() === '') { setBad(false); return onChange(null) }
+          const v = parseHms(t)
           setBad(v === null)
           if (v !== null) onChange(v)
         }}

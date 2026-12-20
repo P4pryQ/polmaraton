@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Badge, Button, Card, CommitTextField, NumberField, SectionTitle, TextArea, confirmAction, cx } from '../components/ui'
+import { Badge, Button, Card, CommitTextField, NumberField, SectionTitle, TextArea, cx } from '../components/ui'
 import { shoeRows, type ShoeStatus } from '../lib/calc'
 import { useDerived } from '../lib/derived'
 import { fmtKm } from '../lib/format'
@@ -70,9 +70,7 @@ export function ShoesView() {
                   <CommitTextField label="Nazwa (zmiana przepisze ją w treningach)" value={r.shoe.name} onCommit={(v) => patch(r.shoe.id, { name: v })} />
                   <NumberField label="Przebieg początkowy" suffix="km" value={r.shoe.startKm} onChange={(v) => patch(r.shoe.id, { startKm: v ?? 0 })} />
                   <TextArea label="Charakter" rows={3} value={r.shoe.character} onChange={(v) => patch(r.shoe.id, { character: v })} />
-                  <Button variant="danger" className="w-full" onClick={() => {
-                    if (confirmAction(`Usunąć parę „${r.shoe.name}”? Treningi zachowają nazwę butów.`)) save(shoes.filter((x) => x.id !== r.shoe.id))
-                  }}>Usuń parę</Button>
+                  <Button variant="danger" className="w-full" onClick={() => store.updateUndoable(`Usunięto parę „${r.shoe.name}”`, (s) => setConfig(s, 'shoes', shoes.filter((x) => x.id !== r.shoe.id)))}>Usuń parę</Button>
                 </div>
               </details>
               {r.shoe.character && <p className="mt-2 text-[12px] leading-snug text-slate-400">{r.shoe.character}</p>}
@@ -83,9 +81,7 @@ export function ShoesView() {
 
       <div className="mt-3 grid grid-cols-2 gap-2">
         <Button onClick={() => save([...shoes, { id: newId(), name: `Nowa para ${shoes.length + 1}`, startKm: 0, character: '' }])}>+ Dodaj parę</Button>
-        <Button disabled={!state.config.shoes} onClick={() => {
-          if (confirmAction('Przywrócić buty z Excela? (nazwy w treningach nie zostaną zmienione)')) store.update((s) => setConfig(s, 'shoes', undefined))
-        }}>↺ Buty z Excela</Button>
+        <Button disabled={!state.config.shoes} onClick={() => store.updateUndoable('Przywrócono buty z Excela', (s) => setConfig(s, 'shoes', undefined))}>↺ Buty z Excela</Button>
       </div>
 
       <SectionTitle>Reguła doboru</SectionTitle>

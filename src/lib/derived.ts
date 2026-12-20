@@ -9,7 +9,7 @@ export function useDerived() {
   const d = useMemo(() => {
     const trainings = effectiveTrainings(seed, state)
     const logs = effectiveLogs(seed, state)
-    const weeks = effectiveWeeks(seed, trainings)
+    const weeks = effectiveWeeks(seed, trainings, state.weekEdits)
     return {
       trainings,
       logs,
