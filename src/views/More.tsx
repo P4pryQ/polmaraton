@@ -11,11 +11,10 @@ import { buildReminder, type PushFile } from '../lib/reminders'
 import { canInstall, disablePush, enablePush, currentSubscription, loadPushFile, onInstallChange, promptInstall, pushSupport, setPrefs, showLocal } from '../lib/push'
 import { useEffect } from 'react'
 import { ShoesView } from './Shoes'
-import { GARMIN_FILE, type GarminMeta } from '../lib/garmin'
 import { seed, store, type SyncInfo } from '../lib/store'
 import type { Race, Target, Zone } from '../lib/types'
 
-export type MorePage = 'menu' | 'strefy' | 'zawody' | 'silownia' | 'start' | 'buty' | 'garmin' | 'powiadomienia' | 'dane'
+export type MorePage = 'menu' | 'strefy' | 'zawody' | 'silownia' | 'start' | 'buty' | 'powiadomienia' | 'dane'
 
 const ITEMS: { id: MorePage; title: string; sub: string; icon: string }[] = [
   { id: 'strefy', title: 'Strefy', sub: 'Strefy HR, tempa i tempa docelowe', icon: '❤️' },
@@ -23,7 +22,6 @@ const ITEMS: { id: MorePage; title: string; sub: string; icon: string }[] = [
   { id: 'silownia', title: 'Siłownia', sub: 'Ćwiczenia, serie, przerwy', icon: '🏋️' },
   { id: 'buty', title: 'Buty', sub: 'Przebieg par i kiedy wymienić', icon: '👟' },
   { id: 'start', title: 'Start', sub: 'Cele, struktura, zasady', icon: '🧭' },
-  { id: 'garmin', title: 'Garmin', sub: 'Automatyczny import biegów, tętna spocz. i HRV', icon: '⌚' },
   { id: 'powiadomienia', title: 'Powiadomienia', sub: 'Plan o 8:00, wpis o 17:00, podsumowanie w niedzielę', icon: '🔔' },
   { id: 'dane', title: 'Dane', sub: 'Sync (Gist), backup JSON, zmiany względem Excela', icon: '☁️' },
 ]
@@ -54,7 +52,6 @@ export function MoreView({ page, setPage }: { page: MorePage; setPage: (p: MoreP
       {page === 'silownia' && <GymPage />}
       {page === 'buty' && <><H1>Buty</H1><ShoesView /></>}
       {page === 'start' && <StartPage />}
-      {page === 'garmin' && <GarminPage />}
       {page === 'powiadomienia' && <NotificationsPage />}
       {page === 'dane' && <><SyncPage /><ChangesPage /></>}
     </div>
@@ -531,52 +528,6 @@ function TestsSection() {
         ))}
       </div>
     </>
-  )
-}
-
-// ------------------------------------------------------------------ Garmin
-function GarminPage() {
-  const { sync } = useDerived()
-  const [meta, setMeta] = useState<GarminMeta | null | undefined>(undefined)
-  const [err, setErr] = useState('')
-  useEffect(() => {
-    if (!sync.hasToken) return
-    store.readExtra<GarminMeta>(GARMIN_FILE).then(setMeta).catch((e) => setErr(String(e?.message ?? e)))
-  }, [sync.hasToken])
-  const code = (t: string) => <code className="rounded bg-slate-800 px-1 text-orange-200">{t}</code>
-  return (
-    <div>
-      <H1>Garmin Connect</H1>
-      <Intro>
-        Trzy razy dziennie (ok. 10:00, 15:00 i 22:00) GitHub pobiera z Garmin Connect tętno spoczynkowe, HRV z nocy i biegi z ostatnich 3 dni.
-        Wpisuje je do „Porannego pomiaru” i do treningu z planu z tego dnia – tylko w puste pola, nic wpisanego ręcznie nie jest nadpisywane.
-        Status „Tak / Częściowo / Nie” i RPE zostają dla Ciebie. Jeśli pomiar o 10:00 da sygnał ostrzegawczy, a dziś jest jakość – dostaniesz powiadomienie.
-      </Intro>
-
-      <SectionTitle>Stan</SectionTitle>
-      <Card className="p-4 text-sm">
-        {!sync.hasToken ? <p className="text-slate-400">Najpierw połącz sync: Więcej → Dane.</p>
-          : err ? <p className="text-rose-300">{err}</p>
-          : meta === undefined ? <p className="text-slate-400">Sprawdzam…</p>
-          : !meta?.lastRunAt ? <p className="text-slate-400">Jeszcze nie było importu – skonfiguruj poniżej.</p>
-          : (
-            <>
-              <p className="text-slate-100">Ostatni import: <b>{new Date(meta.lastRunAt).toLocaleString('pl-PL')}</b></p>
-              <p className="mt-1 text-xs text-slate-400">{meta.lastSummary}</p>
-              <p className="mt-1 text-xs text-slate-500">Zaimportowane biegi: {meta.imported?.length ?? 0}</p>
-            </>
-          )}
-      </Card>
-
-      <SectionTitle>Jednorazowa konfiguracja (na komputerze)</SectionTitle>
-      <Card className="space-y-2 p-4 text-[13px] leading-snug text-slate-300">
-        <p>1. W folderze projektu: {code('pip install -r scripts/requirements-garmin.txt')}, potem {code('python scripts/garmin_login.py')} – podaj e-mail, hasło i kod MFA.</p>
-        <p>2. Skopiuj wypisany token. Repozytorium → <b>Settings → Secrets and variables → Actions → New repository secret</b>: nazwa {code('GARMIN_TOKENS')}, wartość: token.</p>
-        <p>3. Zakładka <b>Actions → „Import z Garmin Connect” → Run workflow</b> – po minucie odśwież tę stronę.</p>
-        <p className="text-xs text-slate-500">Hasło nie trafia na GitHuba. Token odświeża się sam i jest przechowywany zaszyfrowany w Twoim prywatnym Giście. Gdy Garmin go unieważni (np. po zmianie hasła), powtórz kroki 1–2.</p>
-        <p className="text-xs text-slate-500">To nieoficjalne połączenie (Garmin nie udostępnia API osobom prywatnym) – po zmianach u Garmina import może na kilka dni przestać działać.</p>
-      </Card>
-    </div>
   )
 }
 

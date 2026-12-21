@@ -113,9 +113,7 @@ export function buildReminder(slot: Slot, seed: Seed, state: UserState, today: s
   if (!open.length) return null
   return {
     title: `Przypomnienie: ${open.map((t) => `${t.type}${km(t.kmPlan)}`).join(' + ')}`,
-    body: open.every((t) => logs[t.id]?.km != null)
-      ? `Zegarek zapisał ${open.map((t) => `${String(logs[t.id]!.km).replace('.', ',')} km`).join(' + ')} – oceń trening: Tak / Częściowo / Nie i wysiłek RPE.`
-      : 'Po treningu wpisz wynik: Tak / Częściowo / Nie, km i średnie tętno.',
+    body: 'Po treningu wpisz wynik: Tak / Częściowo / Nie, km i średnie tętno.',
     tag: `e-${today}`,
     url: './#dzis',
   }

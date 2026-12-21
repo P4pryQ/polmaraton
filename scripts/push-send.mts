@@ -1,4 +1,4 @@
-/** Wysyłka Web Push na wszystkie zapisane urządzenia (wspólne dla notify.mts i garmin_apply.mts). */
+/** Wysyłka Web Push na wszystkie zapisane urządzenia (używane przez notify.mts). */
 import * as webpush from 'web-push'
 import type { PushFile, Reminder } from '../src/lib/reminders'
 
