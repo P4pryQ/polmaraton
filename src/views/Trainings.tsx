@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Card, StatusPill, TypeBadge, WeekTypeBadge, cx } from '../components/ui'
 import { weekRows } from '../lib/calc'
 import { useDerived } from '../lib/derived'
+import { ZoneText } from '../components/Workout'
 import { fmtDate, fmtKm } from '../lib/format'
 import { mondayOf, todayIso } from '../lib/model'
 import type { Training } from '../lib/types'
@@ -163,6 +164,8 @@ export function TrainingsView({ filters, setFilters }: { filters: Filters; setFi
   )
 }
 
+const NO_ZONES: never[] = []
+
 function firstLine(s: string) {
   return s.split('\n')[0]
 }
@@ -182,7 +185,7 @@ function TrainingCard({ t, log, today, onOpen }: { t: Training; log?: { status?:
           {t.type === 'Mecz' ? null : <StatusPill status={log?.status as never} />}
         </span>
       </div>
-      <p className={cx('mt-1.5 line-clamp-2 text-[13.5px] leading-snug', past && !log?.status ? 'text-slate-400' : 'text-slate-300')}>{firstLine(t.desc)}</p>
+      <p className={cx('mt-1.5 line-clamp-2 text-[13.5px] leading-snug', past && !log?.status ? 'text-slate-400' : 'text-slate-300')}><ZoneText text={firstLine(t.desc)} zones={NO_ZONES} showBpm={false} /></p>
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] tabular-nums text-slate-400">
         {t.kmPlan != null && <span><b className="text-slate-200">{fmtKm(t.kmPlan)}</b> km</span>}
         {t.minutes != null && <span>{t.minutes} min</span>}

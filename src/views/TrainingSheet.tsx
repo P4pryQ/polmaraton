@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Sheet } from '../components/Sheet'
+import { WorkoutDesc, ZoneText } from '../components/Workout'
 import {
   Button, Label, NumberField, Segmented, SelectField, StatusPill, TextArea, TextField, TimeField, TypeBadge, WeekTypeBadge, cx,
 } from '../components/ui'
@@ -99,9 +100,14 @@ function EditSheet({ id, initialTab, onClose, onSwitch }: { id: string; initialT
             </div>
           )}
           <div className="rounded-2xl bg-slate-800/50 p-3 ring-1 ring-white/5">
-            <p className="whitespace-pre-line text-[14px] leading-snug text-slate-200">{t.desc || '—'}</p>
-            {t.intensity && <p className="mt-2 text-[13px] font-medium text-orange-200/90">{t.intensity}</p>}
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
+            <WorkoutDesc desc={t.desc} zones={zones} />
+            {t.intensity && (
+              <p className="mt-3 rounded-xl bg-slate-900/50 px-2.5 py-2 text-[13px] font-medium leading-relaxed text-orange-200/90">
+                <span className="mr-1 text-[10.5px] font-bold uppercase tracking-wider text-slate-400">Intensywność</span>{' '}
+                <ZoneText text={t.intensity} zones={zones} showBpm={false} />
+              </p>
+            )}
+            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
               <span>Plan: <b className="text-slate-200">{t.kmPlan != null ? `${fmtKm(t.kmPlan)} km` : '—'}</b></span>
               <span>Czas: <b className="text-slate-200">{t.minutes != null ? `${t.minutes} min` : '—'}</b></span>
               <span>Buty: <b className="text-slate-200">{t.shoe}</b></span>

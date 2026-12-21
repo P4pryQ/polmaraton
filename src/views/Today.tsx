@@ -9,6 +9,7 @@ import { addDays, setDaily, setLog, setSetting, todayIso, updateTraining } from 
 import { seed, store } from '../lib/store'
 import type { Log, Status, Training } from '../lib/types'
 import { TrainingSheet, type SheetTarget } from './TrainingSheet'
+import { WorkoutDesc, ZoneText } from '../components/Workout'
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const LONG = new Intl.DateTimeFormat('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -117,6 +118,7 @@ export function TodayView() {
 }
 
 function QuickCard({ t, log, onOpen, big, compact }: { t: Training; log?: Log; onOpen: (tab?: 'log' | 'plan') => void; big?: boolean; compact?: boolean }) {
+  const { zones } = useDerived()
   const set = (st: Status | null) => store.update((s) => setLog(seed, s, t.id, { status: st }))
   return (
     <Card className={cx('p-3', big && 'ring-orange-400/40')}>
@@ -127,8 +129,14 @@ function QuickCard({ t, log, onOpen, big, compact }: { t: Training; log?: Log; o
           {t.kmPlan != null && <b className="text-slate-100">{fmtKm(t.kmPlan)} km</b>}{t.minutes != null && ` · ${t.minutes} min`}
         </span>
       </div>
-      <p onClick={() => onOpen('log')} className={cx('mt-1.5 text-[13.5px] leading-snug text-slate-300', compact ? 'line-clamp-1' : big ? 'line-clamp-4 whitespace-pre-line' : 'line-clamp-2')}>{t.desc}</p>
-      {big && t.intensity && <p className="mt-1 text-[12.5px] font-medium text-orange-200/90">{t.intensity}</p>}
+      {big ? (
+        <div onClick={() => onOpen('log')} className="mt-2.5">
+          <WorkoutDesc desc={t.desc} zones={zones} />
+        </div>
+      ) : (
+        <p onClick={() => onOpen('log')} className={cx('mt-1.5 text-[13.5px] leading-snug text-slate-300', compact ? 'line-clamp-1' : 'line-clamp-2')}><ZoneText text={t.desc} zones={zones} showBpm={false} /></p>
+      )}
+      {big && t.intensity && <p className="mt-2 text-[12.5px] font-medium leading-relaxed text-orange-200/90"><ZoneText text={t.intensity} zones={zones} showBpm={false} /></p>}
       {big && t.shoe !== '—' && <p className="mt-1 text-xs text-slate-400">👟 {t.shoe}</p>}
       {!compact && t.type !== 'Mecz' && (
         <div className="mt-2.5 flex items-center gap-1.5">
