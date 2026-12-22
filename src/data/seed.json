@@ -1,6 +1,6 @@
 {
  "source": "Plan_polmaraton_1-40.xlsx",
- "generatedAt": "2026-12-20T13:18:30",
+ "generatedAt": "2026-12-22T14:40:29",
  "start": {
   "title": "Plan pod półmaraton < 1:40 · 3.10.2027",
   "subtitle": "Wersja 2 · dopasowana do Twoich stref tętna, dat startów i Twoich butów.",
@@ -10,15 +10,15 @@
     "rows": [
      {
       "label": "Test przed planem",
-      "text": "11.11.2026 (środa): 10 km poniżej 45:00 (tempo 4:29/km). Rekord wyjściowy 47:01."
+      "text": "WYKONANY 11.11.2026: 10 km w 44:37 (4:28/km, śr. HR 172, max HR 185). Poprzedni rekord 47:01."
      },
      {
       "label": "Start poboczny",
-      "text": "5.09.2027 (niedziela, do zmiany): półmaraton poniżej 1:50 (plan 1:47:00)."
+      "text": "5.09.2027 (niedziela, do zmiany): półmaraton, oficjalny cel poniżej 1:50, plan 1:43:30 (4:55/km)."
      },
      {
       "label": "Start główny",
-      "text": "3.10.2027 (niedziela, do zmiany): półmaraton poniżej 1:40 (tempo 4:44/km). Rekord 1:58:10."
+      "text": "3.10.2027 (niedziela, do zmiany): półmaraton poniżej 1:40 (tempo 4:44/km), ambitnie 1:38–1:39. Rekord 1:58:10."
      }
     ]
    },
@@ -31,7 +31,7 @@
      },
      {
       "label": "Faza 1 · 16.11–28.02",
-      "text": "15 tyg. · poniedziałki WOLNE · Wt jakość · Śr siłownia A · Czw bieg „dom” · Pt siłownia B · Sob wolne · Nd bieg długi. Objętość 20 → 35 km/tydz. Odciążenia: 4, 8, 12. Test 10 km w tyg. 15."
+      "text": "15 tyg. · poniedziałki WOLNE · Wt jakość · Śr siłownia A · Czw bieg „dom” · Pt siłownia B · Sob wolne · Nd bieg długi. Objętość 20 → 35 km/tydz. Odciążenia: 8 i 12 (tydz. 4 zamieniony na budowę po chorobie). Test 10 km w tyg. 15."
      },
      {
       "label": "Faza 2 · 1.03–30.05",
@@ -73,7 +73,7 @@
     "rows": [
      {
       "label": "Intensywność",
-      "text": "Ok. 80% objętości w Z1–Z2. Max 2 sesje jakościowe w tygodniu. Opuszczonych sesji nie nadrabiaj. Przy chorobie z gorączką — przerwa."
+      "text": "Z wyniku 11.11 (śr. HR 172, max 185) wynika, że HRmax to prawdopodobnie ok. 188–195, nie 200 — w Z4 i Z5 prowadź TEMPEM, a tętno traktuj jako limit (strefy poprawimy po teście w tyg. 15). Ok. 80% objętości w Z1–Z2. Max 2 sesje jakościowe w tygodniu. Opuszczonych sesji nie nadrabiaj. Przy chorobie z gorączką — przerwa."
      },
      {
       "label": "Sygnały ostrzegawcze",
@@ -98,15 +98,15 @@
     "rows": [
      {
       "label": "11.11.2026",
-      "text": "10 km poniżej 45:00"
+      "text": "10 km 44:37 — wykonane"
      },
      {
       "label": "28.02.2027 (tydz. 15)",
-      "text": "10 km ≤ 45:00"
+      "text": "10 km ≤ 44:30"
      },
      {
       "label": "Maj 2027 (tydz. 27)",
-      "text": "10 km ≤ 44:00 (to forma na ok. 1:37–1:40)"
+      "text": "10 km ≤ 43:30 (to forma na ok. 1:36–1:38)"
      },
      {
       "label": "Sierpień 2027",
@@ -114,11 +114,20 @@
      },
      {
       "label": "5.09.2027",
-      "text": "Półmaraton poniżej 1:50 (plan 1:47)"
+      "text": "Półmaraton poniżej 1:50 (plan 1:43:30)"
      },
      {
       "label": "3.10.2027",
       "text": "Półmaraton poniżej 1:40"
+     }
+    ]
+   },
+   {
+    "title": "Km i czas w planie",
+    "rows": [
+     {
+      "label": "Co obowiązuje",
+      "text": "Obowiązuje OPIS treningu (serie, czasy, strefy tętna, przerwy). Km i minuty to szacunek, który wynika z opisu: w sesjach z podbiegami i interwałami dystans zależy od liczby serii i przerw — dlatego zdarza się, że wychodzi więcej lub mniej niż w tabeli. Jeśli zrobiłeś opis, to zrobiłeś trening dobrze, niezależnie od sumy km. Zakres szacunku: ±10%. Szacunki oparto na Twoich realnych danych (tempo 6:23 w Z2, trening 22.12)."
      }
     ]
    }
@@ -144,7 +153,7 @@
    "Zawody",
    "Regeneracja"
   ],
-  "deloadNote": "Odciążenia: tyg. 4, 8, 12 (F1) · 19, 23 (F2) · 32, 36 (F3) · 43 (F4, po starcie pobocznym)."
+  "deloadNote": "Odciążenia: tyg. 8, 12 (F1; tydz. 4 zamieniony na budowę po chorobie) · 19, 23 (F2) · 32, 36 (F3) · 43 (F4, po starcie pobocznym)."
  },
  "weeksMeta": {
   "title": "Plan tygodniowy — 47 tygodni",
@@ -212,7 +221,7 @@
    "weekType": "Budowa",
    "block": "F1 · Baza 2: siła maks. + Z3",
    "focus": "Z3 12 min, długi 13 km",
-   "notes": "Tydzień świąteczny — dni możesz przestawiać, nie nadrabiaj opuszczonych sesji."
+   "notes": "Tydzień świąteczny — dni możesz przestawiać, nie nadrabiaj opuszczonych sesji. Trening 22.12 zrobiony: 9,8 km / 62 min. Wcześniejszy szacunek planu (8 km/47 min) był zaniżony — skorygowano całe km/czasy."
   },
   {
    "week": 7,
@@ -292,7 +301,7 @@
    "phase": "Faza 1",
    "weekType": "TEST",
    "block": "F1 · Szlif + test",
-   "focus": "TEST 10 km (cel ≤ 45:00)",
+   "focus": "TEST 10 km (cel ≤ 44:30)",
    "notes": "Test 10 km w niedzielę 28.02. Zaktualizuj Strefy."
   },
   {
@@ -400,7 +409,7 @@
    "phase": "Faza 2",
    "weekType": "TEST",
    "block": "F2 · Szlif 10 km + test",
-   "focus": "TEST 10 km (cel ≤ 44:00)",
+   "focus": "TEST 10 km (cel ≤ 43:30)",
    "notes": "Test w czwartek (lub w oficjalnym biegu w weekend wolny od meczów)."
   },
   {
@@ -535,7 +544,7 @@
    "phase": "Faza 4",
    "weekType": "ZAWODY",
    "block": "F4 · Specyficzny (3–4 treningi)",
-   "focus": "START POBOCZNY 5.09 (cel < 1:50)",
+   "focus": "START POBOCZNY 5.09 (plan 1:43:30)",
    "notes": "Start poboczny (5.09). Taper 1 tydzień, intensywność zostaje. Piątek bez sauny."
   },
   {
@@ -577,7 +586,7 @@
  ],
  "trainingsMeta": {
   "title": "Treningi — każdy trening po kolei",
-  "intro": "Po treningu wybierz w kolumnie „Wykonano” Tak / Częściowo / Nie, wpisz km i średnie tętno. Podsumowania liczą się automatycznie."
+  "intro": "Km i czas to SZACUNEK wynikający z opisu treningu. Trzymaj się opisu (serie, czasy, strefy tętna) — nie sumy km ani minut. Po treningu wybierz „Wykonano” i wpisz km, czas i średnie tętno."
  },
  "trainings": [
   {
@@ -1043,7 +1052,7 @@
    "desc": "Siłownia A · nogi + plecy\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 4 × 5 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wykrok bułgarski — 3 × 6 / nogę · RPE 7–8 · przerwa 90 s\n4. Podciąganie nachwytem (lub ściąganie drążka) — 3 × 6–8 · RPE 8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 4 × 8 · ciężko, 3 s w dół · przerwa 60 s\n6. Plank z ruchem (body saw) — 3 × 45 s · stabilnie · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r036",
@@ -1056,9 +1065,9 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 6 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r037",
@@ -1073,7 +1082,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 3 × 6 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc (sztanga lub hantle) — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie sztangą lub hantlem — 3 × 8 · RPE 8 · przerwa 90 s\n4. Wyciskanie nad głowę — 3 × 8 · RPE 7 · przerwa 90 s\n5. Step-up z obciążeniem — 2 × 8 / nogę · RPE 7 · przerwa 60 s\n6. Pallof press + dead bug — 3 × 10/str. + 3 × 8/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r038",
@@ -1086,9 +1095,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 13 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 13,
-   "minutes": 77
+   "minutes": 85
   },
   {
    "id": "r039",
@@ -1101,9 +1110,9 @@
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
    "desc": "Rozgrzewka 2 km Z2 + 15 min Z3 progresywnie + 6 przebieżek po 100 m + schłodzenie 1,5 km.",
-   "intensity": "Z3 · 156–165 bpm · ok. 5:15–5:25/km",
-   "kmPlan": 8,
-   "minutes": 47
+   "intensity": "Z3 · 156–165 bpm · ok. 5:20–5:50/km",
+   "kmPlan": 7,
+   "minutes": 40
   },
   {
    "id": "r040",
@@ -1118,7 +1127,7 @@
    "desc": "Siłownia A · nogi + plecy\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 4 × 5 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wykrok bułgarski — 3 × 6 / nogę · RPE 7–8 · przerwa 90 s\n4. Podciąganie nachwytem (lub ściąganie drążka) — 3 × 6–8 · RPE 8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 4 × 8 · ciężko, 3 s w dół · przerwa 60 s\n6. Plank z ruchem (body saw) — 3 × 45 s · stabilnie · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r041",
@@ -1131,9 +1140,9 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 6 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r042",
@@ -1148,7 +1157,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 3 × 6 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc (sztanga lub hantle) — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie sztangą lub hantlem — 3 × 8 · RPE 8 · przerwa 90 s\n4. Wyciskanie nad głowę — 3 × 8 · RPE 7 · przerwa 90 s\n5. Step-up z obciążeniem — 2 × 8 / nogę · RPE 7 · przerwa 60 s\n6. Pallof press + dead bug — 3 × 10/str. + 3 × 8/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r043",
@@ -1161,9 +1170,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 14 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 14,
-   "minutes": 83
+   "minutes": 90
   },
   {
    "id": "r044",
@@ -1176,9 +1185,9 @@
    "type": "Bieg spokojny",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 6 km Z2 + 6 przebieżek po 100 m (swobodnie, odpoczynek 60 s).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r045",
@@ -1193,7 +1202,7 @@
    "desc": "Siłownia A · nogi + plecy\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7–8 · przerwa 90 s\n4. Podciąganie nachwytem (lub ściąganie drążka) — 2 × 6–8 · RPE 8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 3 × 8 · ciężko, 3 s w dół · przerwa 60 s\n6. Plank z ruchem (body saw) — 2 × 45 s · stabilnie · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 40
   },
   {
    "id": "r046",
@@ -1206,7 +1215,7 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 5 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 5,
    "minutes": 30
   },
@@ -1223,7 +1232,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 2 × 6 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc (sztanga lub hantle) — 2 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie sztangą lub hantlem — 2 × 8 · RPE 8 · przerwa 90 s\n4. Wyciskanie nad głowę — 2 × 8 · RPE 7 · przerwa 90 s\n5. Step-up z obciążeniem — 1 × 8 / nogę · RPE 7 · przerwa 60 s\n6. Pallof press + dead bug — 2 × 10/str. + 2 × 8/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 35
   },
   {
    "id": "r048",
@@ -1236,9 +1245,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 10 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 10,
-   "minutes": 59
+   "minutes": 65
   },
   {
    "id": "r049",
@@ -1251,9 +1260,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×8 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:50–5:00/km · przerwy Z1",
-   "kmPlan": 9.5,
-   "minutes": 56
+   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
+   "kmPlan": 10,
+   "minutes": 60
   },
   {
    "id": "r050",
@@ -1268,7 +1277,7 @@
    "desc": "Siłownia A · nogi + plecy\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 4 × 5 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wykrok bułgarski — 3 × 6 / nogę · RPE 7–8 · przerwa 90 s\n4. Podciąganie nachwytem (lub ściąganie drążka) — 3 × 6–8 · RPE 8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 4 × 8 · ciężko, 3 s w dół · przerwa 60 s\n6. Plank z ruchem (body saw) — 3 × 45 s · stabilnie · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r051",
@@ -1281,9 +1290,9 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 7 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 7,
-   "minutes": 41
+   "minutes": 45
   },
   {
    "id": "r052",
@@ -1298,7 +1307,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 3 × 6 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc (sztanga lub hantle) — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie sztangą lub hantlem — 3 × 8 · RPE 8 · przerwa 90 s\n4. Wyciskanie nad głowę — 3 × 8 · RPE 7 · przerwa 90 s\n5. Step-up z obciążeniem — 2 × 8 / nogę · RPE 7 · przerwa 60 s\n6. Pallof press + dead bug — 3 × 10/str. + 3 × 8/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r053",
@@ -1311,9 +1320,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 14 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2. Ostatnie 2 km możesz przyspieszyć do Z3.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 14,
-   "minutes": 83
+   "minutes": 90
   },
   {
    "id": "r054",
@@ -1326,9 +1335,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×10 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:50–5:00/km · przerwy Z1",
-   "kmPlan": 10.5,
-   "minutes": 62
+   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
+   "kmPlan": 11.5,
+   "minutes": 65
   },
   {
    "id": "r055",
@@ -1343,7 +1352,7 @@
    "desc": "Siłownia A · nogi + plecy\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 4 × 5 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wykrok bułgarski — 3 × 6 / nogę · RPE 7–8 · przerwa 90 s\n4. Podciąganie nachwytem (lub ściąganie drążka) — 3 × 6–8 · RPE 8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 4 × 8 · ciężko, 3 s w dół · przerwa 60 s\n6. Plank z ruchem (body saw) — 3 × 45 s · stabilnie · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r056",
@@ -1356,9 +1365,9 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 7 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 7,
-   "minutes": 41
+   "minutes": 45
   },
   {
    "id": "r057",
@@ -1373,7 +1382,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 3 × 6 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc (sztanga lub hantle) — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie sztangą lub hantlem — 3 × 8 · RPE 8 · przerwa 90 s\n4. Wyciskanie nad głowę — 3 × 8 · RPE 7 · przerwa 90 s\n5. Step-up z obciążeniem — 2 × 8 / nogę · RPE 7 · przerwa 60 s\n6. Pallof press + dead bug — 3 × 10/str. + 3 × 8/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r058",
@@ -1386,9 +1395,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 15 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2. Ostatnie 2 km możesz przyspieszyć do Z3.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 15,
-   "minutes": 88
+   "minutes": 95
   },
   {
    "id": "r059",
@@ -1401,9 +1410,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 2×15 min w Z4 (166–176 bpm), przerwa 3 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:50–5:00/km · przerwy Z1",
-   "kmPlan": 10.5,
-   "minutes": 62
+   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
+   "kmPlan": 11.5,
+   "minutes": 65
   },
   {
    "id": "r060",
@@ -1418,7 +1427,7 @@
    "desc": "Siłownia A · nogi + plecy\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 4 × 5 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wykrok bułgarski — 3 × 6 / nogę · RPE 7–8 · przerwa 90 s\n4. Podciąganie nachwytem (lub ściąganie drążka) — 3 × 6–8 · RPE 8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 4 × 8 · ciężko, 3 s w dół · przerwa 60 s\n6. Plank z ruchem (body saw) — 3 × 45 s · stabilnie · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r061",
@@ -1431,9 +1440,9 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r062",
@@ -1448,7 +1457,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 3 × 6 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc (sztanga lub hantle) — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie sztangą lub hantlem — 3 × 8 · RPE 8 · przerwa 90 s\n4. Wyciskanie nad głowę — 3 × 8 · RPE 7 · przerwa 90 s\n5. Step-up z obciążeniem — 2 × 8 / nogę · RPE 7 · przerwa 60 s\n6. Pallof press + dead bug — 3 × 10/str. + 3 × 8/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 55
   },
   {
    "id": "r063",
@@ -1461,9 +1470,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 16 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2. Ostatnie 2 km możesz przyspieszyć do Z3.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 16,
-   "minutes": 94
+   "minutes": 100
   },
   {
    "id": "r064",
@@ -1476,9 +1485,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×6 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:50–5:00/km · przerwy Z1",
-   "kmPlan": 8,
-   "minutes": 47
+   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
+   "kmPlan": 9,
+   "minutes": 55
   },
   {
    "id": "r065",
@@ -1493,7 +1502,7 @@
    "desc": "Siłownia A · nogi + plecy\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7–8 · przerwa 90 s\n4. Podciąganie nachwytem (lub ściąganie drążka) — 2 × 6–8 · RPE 8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 3 × 8 · ciężko, 3 s w dół · przerwa 60 s\n6. Plank z ruchem (body saw) — 2 × 45 s · stabilnie · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 40
   },
   {
    "id": "r066",
@@ -1506,9 +1515,9 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 6 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r067",
@@ -1523,7 +1532,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 2 × 6 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc (sztanga lub hantle) — 2 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie sztangą lub hantlem — 2 × 8 · RPE 8 · przerwa 90 s\n4. Wyciskanie nad głowę — 2 × 8 · RPE 7 · przerwa 90 s\n5. Step-up z obciążeniem — 1 × 8 / nogę · RPE 7 · przerwa 60 s\n6. Pallof press + dead bug — 2 × 10/str. + 2 × 8/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 35
   },
   {
    "id": "r068",
@@ -1536,9 +1545,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 11 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 11,
-   "minutes": 65
+   "minutes": 70
   },
   {
    "id": "r069",
@@ -1551,8 +1560,8 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 2×16 min w Z4 (166–176 bpm), przerwa 3 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:50–5:00/km · przerwy Z1",
-   "kmPlan": 11,
+   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
+   "kmPlan": 12,
    "minutes": 65
   },
   {
@@ -1581,9 +1590,9 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r072",
@@ -1598,7 +1607,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 3 × 5 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie hantlem — 3 × 8 · RPE 7–8 · przerwa 90 s\n4. Wyciskanie nad głowę — 2 × 8 · RPE 7 · przerwa 60 s\n5. Pallof press — 2 × 10 / str. · kontrola · przerwa 45 s\n6. Dead bug — 2 × 8 / str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 40
   },
   {
    "id": "r073",
@@ -1611,9 +1620,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 15 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2. Ostatnie 2 km możesz przyspieszyć do Z3.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 15,
-   "minutes": 88
+   "minutes": 95
   },
   {
    "id": "r074",
@@ -1625,9 +1634,9 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:15–4:22/km (Z5); OSTATNIE POWTÓRZENIE maksymalnie — zanotuj max tętno, przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:15–4:22/km · przerwy Z1",
-   "kmPlan": 11,
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:12–4:18/km (Z5); OSTATNIE POWTÓRZENIE maksymalnie — zanotuj max tętno, przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:12–4:18/km · przerwy Z1",
+   "kmPlan": 11.5,
    "minutes": 65
   },
   {
@@ -1656,9 +1665,9 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r077",
@@ -1673,7 +1682,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 3 × 5 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc — 3 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie hantlem — 3 × 8 · RPE 7–8 · przerwa 90 s\n4. Wyciskanie nad głowę — 2 × 8 · RPE 7 · przerwa 60 s\n5. Pallof press — 2 × 10 / str. · kontrola · przerwa 45 s\n6. Dead bug — 2 × 8 / str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 45
+   "minutes": 40
   },
   {
    "id": "r078",
@@ -1686,9 +1695,9 @@
    "type": "Bieg długi",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Spokojny bieg 16 km, równo, możliwa rozmowa. Równo, tętno w dolnej połowie Z2. Ostatnie 2 km możesz przyspieszyć do Z3.",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 16,
-   "minutes": 94
+   "minutes": 100
   },
   {
    "id": "r079",
@@ -1701,9 +1710,9 @@
    "type": "Bieg spokojny",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 6 km Z2 + 4 przebieżki po 100 m (aktywacja przed niedzielnym testem).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r080",
@@ -1731,7 +1740,7 @@
    "type": "Dom (bieg)",
    "shoe": "Joma Hispalis 24",
    "desc": "Spokojny bieg 5 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu lub chorobie: 30 min core + mobilność (plank, plank boczny, dead bug, mostki, rozciąganie bioder i łydek).",
-   "intensity": "Z2 · 138–155 bpm · ok. 5:45–6:30/km (tętno ważniejsze niż tempo)",
+   "intensity": "Z2 · 138–155 bpm · ok. 6:00–6:40/km (tętno ważniejsze niż tempo)",
    "kmPlan": 5,
    "minutes": 30
   },
@@ -1748,7 +1757,7 @@
    "desc": "Siłownia B · góra + tylny łańcuch + core\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Hip thrust — 2 × 5 · RPE 8 · przerwa 2 min\n2. Wyciskanie leżąc — 2 × 6 · RPE 8 · przerwa 2 min\n3. Wiosłowanie hantlem — 2 × 8 · RPE 7–8 · przerwa 90 s\n4. Wyciskanie nad głowę — 1 × 8 · RPE 7 · przerwa 60 s\n5. Pallof press — 1 × 10 / str. · kontrola · przerwa 45 s\n6. Dead bug — 1 × 8 / str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 30
   },
   {
    "id": "r083",
@@ -1760,10 +1769,10 @@
    "weekType": "TEST",
    "type": "Test",
    "shoe": "Joma Hispalis 24",
-   "desc": "TEST 10 km: rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. 10 km na czas: km 1–2 po 4:34, potem ok. 4:30 (cel ≤ 45:00); ostatni km na ile masz sił. Schłodzenie 2 km. Zapisz wynik i max tętno, zaktualizuj Strefy.",
-   "intensity": "Z4–Z5 (166–195 bpm), ok. 4:30/km",
-   "kmPlan": 14,
-   "minutes": 83
+   "desc": "TEST 10 km: rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. 10 km na czas: km 1–2 po 4:32, potem ok. 4:26 (cel ≤ 44:30); ostatni km na ile masz sił. Schłodzenie 2 km. Zapisz wynik i max tętno, zaktualizuj Strefy.",
+   "intensity": "Z4–Z5 (166–190 bpm), ok. 4:27/km",
+   "kmPlan": 15,
+   "minutes": 75
   },
   {
    "id": "r084",
@@ -1776,9 +1785,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 3×10 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
-   "kmPlan": 11,
-   "minutes": 65
+   "intensity": "Z4 · 166–176 bpm · ok. 4:42–4:52/km · przerwy Z1",
+   "kmPlan": 12,
+   "minutes": 70
   },
   {
    "id": "r085",
@@ -1793,7 +1802,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r086",
@@ -1805,10 +1814,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 55 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 40
+   "minutes": 55
   },
   {
    "id": "r087",
@@ -1850,9 +1859,9 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:12–4:20/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:12–4:20/km · przerwy Z1",
-   "kmPlan": 11,
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:10–4:16/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:16/km · przerwy Z1",
+   "kmPlan": 11.5,
    "minutes": 65
   },
   {
@@ -1868,7 +1877,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r091",
@@ -1880,10 +1889,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 55 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 40
+   "minutes": 55
   },
   {
    "id": "r092",
@@ -1926,9 +1935,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 2×15 min w Z4 (166–176 bpm), przerwa 3 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
-   "kmPlan": 11,
-   "minutes": 65
+   "intensity": "Z4 · 166–176 bpm · ok. 4:42–4:52/km · przerwy Z1",
+   "kmPlan": 12,
+   "minutes": 70
   },
   {
    "id": "r095",
@@ -1943,7 +1952,7 @@
    "desc": "Spokojny bieg 9 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 9,
-   "minutes": 53
+   "minutes": 55
   },
   {
    "id": "r096",
@@ -1955,10 +1964,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 55 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 40
+   "minutes": 55
   },
   {
    "id": "r097",
@@ -2003,7 +2012,7 @@
    "desc": "Rozgrzewka 2 km Z2 + 20 min Z3 równo + 4 przebieżki po 100 m + schłodzenie 1,5 km.",
    "intensity": "Z3 · 156–165 bpm · ok. 5:08–5:18/km",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r100",
@@ -2018,7 +2027,7 @@
    "desc": "Spokojny bieg 7 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 7,
-   "minutes": 41
+   "minutes": 45
   },
   {
    "id": "r101",
@@ -2030,10 +2039,10 @@
    "weekType": "ODCIĄŻENIE",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 1 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 1 × 40 s + 1 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
+   "desc": "Siłownia · całe ciało (ok. 35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 1 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 1 × 40 s + 1 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 40
+   "minutes": 35
   },
   {
    "id": "r102",
@@ -2075,10 +2084,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 6×1 km @ 4:12–4:20/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:12–4:20/km · przerwy Z1",
-   "kmPlan": 11.5,
-   "minutes": 68
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 6×1 km @ 4:10–4:16/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:16/km · przerwy Z1",
+   "kmPlan": 12,
+   "minutes": 65
   },
   {
    "id": "r105",
@@ -2093,7 +2102,7 @@
    "desc": "Spokojny bieg 9 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 9,
-   "minutes": 53
+   "minutes": 55
   },
   {
    "id": "r106",
@@ -2105,10 +2114,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 55 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 40
+   "minutes": 55
   },
   {
    "id": "r107",
@@ -2151,9 +2160,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×8 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
-   "kmPlan": 12,
-   "minutes": 71
+   "intensity": "Z4 · 166–176 bpm · ok. 4:42–4:52/km · przerwy Z1",
+   "kmPlan": 12.5,
+   "minutes": 75
   },
   {
    "id": "r110",
@@ -2168,7 +2177,7 @@
    "desc": "Spokojny bieg 10 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 10,
-   "minutes": 59
+   "minutes": 65
   },
   {
    "id": "r111",
@@ -2180,10 +2189,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 55 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 40
+   "minutes": 55
   },
   {
    "id": "r112",
@@ -2225,10 +2234,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1,2 km @ tempo 10 km 4:28–4:33/km, przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1,2 km @ tempo 10 km 4:25–4:30/km, przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
    "intensity": "Tempo 10 km · 166–180 bpm (Z4/Z5) · przerwy Z1",
-   "kmPlan": 12,
-   "minutes": 71
+   "kmPlan": 12.5,
+   "minutes": 70
   },
   {
    "id": "r115",
@@ -2243,7 +2252,7 @@
    "desc": "Spokojny bieg 10 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 10,
-   "minutes": 59
+   "minutes": 65
   },
   {
    "id": "r116",
@@ -2255,10 +2264,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 55 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 3 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 3 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 2 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 3 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 3 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 40
+   "minutes": 55
   },
   {
    "id": "r117",
@@ -2301,9 +2310,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×8 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
-   "kmPlan": 9.5,
-   "minutes": 56
+   "intensity": "Z4 · 166–176 bpm · ok. 4:42–4:52/km · przerwy Z1",
+   "kmPlan": 10,
+   "minutes": 60
   },
   {
    "id": "r120",
@@ -2318,7 +2327,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r121",
@@ -2330,10 +2339,10 @@
    "weekType": "ODCIĄŻENIE",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 1 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 1 × 40 s + 1 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
+   "desc": "Siłownia · całe ciało (ok. 35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7–8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7–8 · przerwa 2 min\n3. Wykrok bułgarski — 1 × 6 / nogę · RPE 7 · przerwa 90 s\n4. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n5. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n6. Plank + pallof press — 1 × 40 s + 1 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 40
+   "minutes": 35
   },
   {
    "id": "r122",
@@ -2376,9 +2385,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 2×20 min w Z4 (166–176 bpm), przerwa 3 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:45–4:55/km · przerwy Z1",
-   "kmPlan": 13,
-   "minutes": 77
+   "intensity": "Z4 · 166–176 bpm · ok. 4:42–4:52/km · przerwy Z1",
+   "kmPlan": 14,
+   "minutes": 80
   },
   {
    "id": "r125",
@@ -2393,7 +2402,7 @@
    "desc": "Spokojny bieg 11 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 11,
-   "minutes": 65
+   "minutes": 70
   },
   {
    "id": "r126",
@@ -2405,10 +2414,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 4 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 8 · RPE 7 · przerwa 60 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 4 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 8 · RPE 7 · przerwa 60 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r127",
@@ -2450,10 +2459,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 6×1 km @ 4:12–4:20/km (Z5), przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:12–4:20/km · przerwy Z1",
-   "kmPlan": 11.5,
-   "minutes": 68
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 6×1 km @ 4:10–4:16/km (Z5), przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:16/km · przerwy Z1",
+   "kmPlan": 12,
+   "minutes": 65
   },
   {
    "id": "r130",
@@ -2468,7 +2477,7 @@
    "desc": "Spokojny bieg 11 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 11,
-   "minutes": 65
+   "minutes": 70
   },
   {
    "id": "r131",
@@ -2480,10 +2489,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 4 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 8 · RPE 7 · przerwa 60 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 4 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 8 · RPE 7 · przerwa 60 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r132",
@@ -2527,7 +2536,7 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×2 km @ 4:42–4:46/km (tempo HM+), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 13.5,
+   "kmPlan": 14,
    "minutes": 80
   },
   {
@@ -2543,7 +2552,7 @@
    "desc": "Spokojny bieg 12 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 12,
-   "minutes": 71
+   "minutes": 75
   },
   {
    "id": "r136",
@@ -2555,10 +2564,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 4 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 8 · RPE 7 · przerwa 60 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 4 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 8 · RPE 7 · przerwa 60 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r137",
@@ -2603,7 +2612,7 @@
    "desc": "Spokojny bieg 7 km Z2 + 4 przebieżki po 100 m (aktywacja przed testem w czwartek).",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 7,
-   "minutes": 41
+   "minutes": 45
   },
   {
    "id": "r140",
@@ -2618,7 +2627,7 @@
    "desc": "Spokojny bieg 6 km, równo, możliwa rozmowa. Z domu, płasko. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r141",
@@ -2630,10 +2639,10 @@
    "weekType": "TEST",
    "type": "Test",
    "shoe": "Joma Hispalis 24",
-   "desc": "TEST 10 km (cel ≤ 44:00): rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. 10 km: km 1–3 po 4:28, potem 4:23–4:25. Schłodzenie 2 km. Jeśli trafi się weekend wolny od meczów — wystartuj w oficjalnym biegu na 10 km i przesuń ten test.",
-   "intensity": "Z4–Z5 (166–195 bpm), ok. 4:25/km",
-   "kmPlan": 14,
-   "minutes": 83
+   "desc": "TEST 10 km (cel ≤ 43:30): rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. 10 km: km 1–3 po 4:24, potem 4:19–4:21. Schłodzenie 2 km. Jeśli trafi się weekend wolny od meczów — wystartuj w oficjalnym biegu na 10 km i przesuń ten test.",
+   "intensity": "Z4–Z5 (166–190 bpm), ok. 4:21/km",
+   "kmPlan": 15,
+   "minutes": 75
   },
   {
    "id": "r142",
@@ -2675,10 +2684,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:12–4:20/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:12–4:20/km · przerwy Z1",
-   "kmPlan": 10,
-   "minutes": 59
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:10–4:16/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:16/km · przerwy Z1",
+   "kmPlan": 11,
+   "minutes": 60
   },
   {
    "id": "r145",
@@ -2693,7 +2702,7 @@
    "desc": "Spokojny bieg 10 km, równo, możliwa rozmowa. Z domu, płasko. Ostatnie 2 km możesz przyspieszyć do Z3. Alternatywa przy zmęczeniu po meczach: 30 min core + mobilność.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:40–6:20/km (tętno ważniejsze niż tempo)",
    "kmPlan": 10,
-   "minutes": 59
+   "minutes": 65
   },
   {
    "id": "r146",
@@ -2705,10 +2714,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 4 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 8 · RPE 7 · przerwa 60 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 4 · RPE 8 · przerwa 2–3 min\n2. Martwy ciąg rumuński — 2 × 5 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6 · RPE 7–8 · przerwa 2 min\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7–8 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 8 · RPE 7 · przerwa 60 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r147",
@@ -2751,9 +2760,9 @@
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 4×800 m @ 4:08–4:14/km (Z5), przerwa 90 s, przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 45
   },
   {
    "id": "r150",
@@ -2780,10 +2789,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r152",
@@ -2796,9 +2805,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×6 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 8,
-   "minutes": 47
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 9,
+   "minutes": 55
   },
   {
    "id": "r153",
@@ -2828,7 +2837,7 @@
    "desc": "Spokojny bieg 4 km, równo, możliwa rozmowa. Na końcu 4 przebieżki po 100 m. Dzień przed długim — nie za szybko. Przy zmęczeniu zamień na odpoczynek.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 4,
-   "minutes": 24
+   "minutes": 25
   },
   {
    "id": "r155",
@@ -2843,7 +2852,7 @@
    "desc": "Długi bieg 10 km Z2, równo.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 10,
-   "minutes": 59
+   "minutes": 65
   },
   {
    "id": "r156",
@@ -2855,10 +2864,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×1 km @ 4:10–4:18/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 9,
-   "minutes": 53
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×1 km @ 4:08–4:14/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 9.5,
+   "minutes": 55
   },
   {
    "id": "r157",
@@ -2873,7 +2882,7 @@
    "desc": "Spokojny bieg 6 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r158",
@@ -2885,10 +2894,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r159",
@@ -2901,9 +2910,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×8 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 9.5,
-   "minutes": 56
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 10,
+   "minutes": 60
   },
   {
    "id": "r160",
@@ -2948,7 +2957,7 @@
    "desc": "Długi bieg 12 km Z2, równo.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 12,
-   "minutes": 71
+   "minutes": 75
   },
   {
    "id": "r163",
@@ -2960,10 +2969,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:10–4:18/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 10,
-   "minutes": 59
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:08–4:14/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 11,
+   "minutes": 60
   },
   {
    "id": "r164",
@@ -2978,7 +2987,7 @@
    "desc": "Spokojny bieg 7 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 7,
-   "minutes": 41
+   "minutes": 45
   },
   {
    "id": "r165",
@@ -2990,10 +2999,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r166",
@@ -3006,9 +3015,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×10 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 10.5,
-   "minutes": 62
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 11.5,
+   "minutes": 65
   },
   {
    "id": "r167",
@@ -3053,7 +3062,7 @@
    "desc": "Długi bieg 14 km Z2; ostatnie 3 km w Z3.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 14,
-   "minutes": 83
+   "minutes": 90
   },
   {
    "id": "r170",
@@ -3066,9 +3075,9 @@
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 5×600 m @ 4:08–4:14/km (Z5), przerwa 90 s, przerwa 90 s truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 7,
-   "minutes": 41
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 8.5,
+   "minutes": 50
   },
   {
    "id": "r171",
@@ -3083,7 +3092,7 @@
    "desc": "Spokojny bieg 6 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r172",
@@ -3095,10 +3104,10 @@
    "weekType": "ODCIĄŻENIE",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 1 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 1 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 1 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 1 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 1 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 1 × 10/str. + 1 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
+   "desc": "Siłownia · całe ciało (ok. 25 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 1 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 1 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 1 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 1 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 1 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 1 × 10/str. + 1 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 25
   },
   {
    "id": "r173",
@@ -3112,8 +3121,8 @@
    "shoe": "Joma Hispalis 24",
    "desc": "Rozgrzewka 2 km Z2 + 20 min Z3 równo + 4 przebieżki po 100 m + schłodzenie 2 km.",
    "intensity": "Z3 · 156–165 bpm · ok. 5:05–5:12/km",
-   "kmPlan": 8,
-   "minutes": 47
+   "kmPlan": 8.5,
+   "minutes": 50
   },
   {
    "id": "r174",
@@ -3143,7 +3152,7 @@
    "desc": "Spokojny bieg 4 km, równo, możliwa rozmowa. Na końcu 4 przebieżki po 100 m. Dzień przed długim — nie za szybko. Przy zmęczeniu zamień na odpoczynek.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 4,
-   "minutes": 24
+   "minutes": 25
   },
   {
    "id": "r176",
@@ -3158,7 +3167,7 @@
    "desc": "Długi bieg 11 km Z2.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 11,
-   "minutes": 65
+   "minutes": 70
   },
   {
    "id": "r177",
@@ -3170,9 +3179,9 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1,2 km @ tempo 10 km 4:25–4:30/km, przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1,2 km @ tempo 10 km 4:23–4:28/km, przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
    "intensity": "Tempo 10 km · 166–180 bpm (Z4/Z5) · przerwy Z1",
-   "kmPlan": 11,
+   "kmPlan": 12,
    "minutes": 65
   },
   {
@@ -3188,7 +3197,7 @@
    "desc": "Spokojny bieg 7 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 7,
-   "minutes": 41
+   "minutes": 45
   },
   {
    "id": "r179",
@@ -3200,10 +3209,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r180",
@@ -3216,9 +3225,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×12 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 12,
-   "minutes": 71
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 12.5,
+   "minutes": 70
   },
   {
    "id": "r181",
@@ -3263,7 +3272,7 @@
    "desc": "Długi bieg 15 km Z2; ostatnie 4 km w Z3.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 15,
-   "minutes": 88
+   "minutes": 95
   },
   {
    "id": "r184",
@@ -3275,10 +3284,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 8×800 m @ 3:20–3:26 na odcinek (Z5), przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 12,
-   "minutes": 71
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 8×800 m @ 3:18–3:24 na odcinek (Z5), przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 12.5,
+   "minutes": 70
   },
   {
    "id": "r185",
@@ -3293,7 +3302,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r186",
@@ -3305,10 +3314,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r187",
@@ -3321,9 +3330,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 2×20 min w Z4 (166–176 bpm), przerwa 3 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 12.5,
-   "minutes": 74
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 13.5,
+   "minutes": 75
   },
   {
    "id": "r188",
@@ -3368,7 +3377,7 @@
    "desc": "Długi bieg 16 km Z2, równo.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 16,
-   "minutes": 94
+   "minutes": 100
   },
   {
    "id": "r191",
@@ -3380,10 +3389,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1,5 km @ tempo 10 km 4:25–4:30/km, przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1,5 km @ tempo 10 km 4:23–4:28/km, przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
    "intensity": "Tempo 10 km · 166–180 bpm (Z4/Z5) · przerwy Z1",
-   "kmPlan": 12.5,
-   "minutes": 74
+   "kmPlan": 13.5,
+   "minutes": 75
   },
   {
    "id": "r192",
@@ -3398,7 +3407,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r193",
@@ -3410,10 +3419,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r194",
@@ -3426,9 +3435,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 30 min ciągłego Z4 (równo) + schłodzenie 2 km.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 11,
-   "minutes": 65
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 10.5,
+   "minutes": 60
   },
   {
    "id": "r195",
@@ -3473,7 +3482,7 @@
    "desc": "Długi bieg 17 km: 11 km Z2 + 6 km w Z3 (5:05–5:12/km).",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 17,
-   "minutes": 100
+   "minutes": 105
   },
   {
    "id": "r198",
@@ -3485,10 +3494,10 @@
    "weekType": "ODCIĄŻENIE",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×1 km @ 4:10–4:18/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 9,
-   "minutes": 53
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×1 km @ 4:08–4:14/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 9.5,
+   "minutes": 55
   },
   {
    "id": "r199",
@@ -3503,7 +3512,7 @@
    "desc": "Spokojny bieg 7 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 7,
-   "minutes": 41
+   "minutes": 45
   },
   {
    "id": "r200",
@@ -3515,10 +3524,10 @@
    "weekType": "ODCIĄŻENIE",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 1 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 1 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 1 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 1 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 1 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 1 × 10/str. + 1 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
+   "desc": "Siłownia · całe ciało (ok. 25 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 1 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 1 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 1 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 1 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 1 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 1 × 10/str. + 1 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 25
   },
   {
    "id": "r201",
@@ -3531,9 +3540,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 3×8 min w Z4 (166–176 bpm), przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 9.5,
-   "minutes": 56
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 10,
+   "minutes": 60
   },
   {
    "id": "r202",
@@ -3578,7 +3587,7 @@
    "desc": "Długi bieg 13 km Z2.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 13,
-   "minutes": 77
+   "minutes": 85
   },
   {
    "id": "r205",
@@ -3590,10 +3599,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:10–4:18/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 10,
-   "minutes": 59
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:08–4:14/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 11,
+   "minutes": 60
   },
   {
    "id": "r206",
@@ -3608,7 +3617,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r207",
@@ -3620,10 +3629,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r208",
@@ -3637,8 +3646,8 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 3×3 km @ 4:44/km (tempo HM), przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 13,
-   "minutes": 77
+   "kmPlan": 14,
+   "minutes": 75
   },
   {
    "id": "r209",
@@ -3695,10 +3704,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 6×800 m @ 3:20–3:26 na odcinek (Z5), przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 11,
-   "minutes": 65
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 6×800 m @ 3:18–3:24 na odcinek (Z5), przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 10.5,
+   "minutes": 60
   },
   {
    "id": "r213",
@@ -3713,7 +3722,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r214",
@@ -3725,10 +3734,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r215",
@@ -3742,8 +3751,8 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 2×5 km @ 4:44/km (tempo HM), przerwa 3 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 14.5,
-   "minutes": 86
+   "kmPlan": 15,
+   "minutes": 80
   },
   {
    "id": "r216",
@@ -3788,7 +3797,7 @@
    "desc": "Długi bieg 19 km: 13 km Z2 + 6 km @ 4:44–4:50/km. Żele: 60 g węglowodanów/h.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 19,
-   "minutes": 112
+   "minutes": 110
   },
   {
    "id": "r219",
@@ -3800,10 +3809,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×1 km @ 4:10–4:18/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 9,
-   "minutes": 53
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×1 km @ 4:08–4:14/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 9.5,
+   "minutes": 55
   },
   {
    "id": "r220",
@@ -3818,7 +3827,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa. Rano lub w porze lunchu; siłownia później tego samego dnia.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r221",
@@ -3830,10 +3839,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · całe ciało (30–35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · całe ciało (ok. 40 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Przysiad ze sztangą — 2 × 5 · RPE 7 · przerwa 2 min\n2. Martwy ciąg rumuński — 2 × 6 · RPE 7 · przerwa 2 min\n3. Wyciskanie leżąc — 2 × 6–8 · RPE 7 · przerwa 90 s\n4. Podciąganie lub wiosłowanie — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Wspięcia na palce stojąc — 2 × 10 · RPE 7 · przerwa 45 s\n6. Pallof press + plank — 2 × 10/str. + 2 × 40 s · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r222",
@@ -3846,9 +3855,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2 km Z2 + 4 przebieżki po 80 m. Główna: 2×20 min w Z4 (166–176 bpm), przerwa 3 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 12.5,
-   "minutes": 74
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 13.5,
+   "minutes": 75
   },
   {
    "id": "r223",
@@ -3878,7 +3887,7 @@
    "desc": "Długi bieg 22 km (SOBOTA): 4 km Z2 + 12 km @ 4:44–4:48/km + 6 km Z2. Żele 60 g/h, te same buty co na starcie.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo) (części tempowe wg opisu)",
    "kmPlan": 22,
-   "minutes": 130
+   "minutes": 120
   },
   {
    "id": "r225",
@@ -3905,10 +3914,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · góra + core (30 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Wyciskanie hantli leżąc — 2 × 8 · RPE 7 · przerwa 90 s\n2. Wiosłowanie hantlem — 2 × 8 / rękę · RPE 7 · przerwa 60 s\n3. Wyciskanie hantli nad głowę — 2 × 8 · RPE 7 · przerwa 60 s\n4. Podciąganie lub ściąganie drążka — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Hip thrust — 2 × 8 · RPE 6–7 (lekko) · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · góra + core (ok. 35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Wyciskanie hantli leżąc — 2 × 8 · RPE 7 · przerwa 90 s\n2. Wiosłowanie hantlem — 2 × 8 / rękę · RPE 7 · przerwa 60 s\n3. Wyciskanie hantli nad głowę — 2 × 8 · RPE 7 · przerwa 60 s\n4. Podciąganie lub ściąganie drążka — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Hip thrust — 2 × 8 · RPE 6–7 (lekko) · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 30
+   "minutes": 35
   },
   {
    "id": "r227",
@@ -3921,9 +3930,9 @@
    "type": "Bieg jakość",
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 2×15 min w Z4 (166–176 bpm), przerwa 3 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
-   "intensity": "Z4 · 166–176 bpm · ok. 4:40–4:50/km · przerwy Z1",
-   "kmPlan": 10.5,
-   "minutes": 62
+   "intensity": "Z4 · 166–176 bpm · ok. 4:38–4:48/km · przerwy Z1",
+   "kmPlan": 12,
+   "minutes": 70
   },
   {
    "id": "r228",
@@ -3938,7 +3947,7 @@
    "desc": "Spokojny bieg 10 km, równo, możliwa rozmowa. Ostatnie 2 km w Z3. Jeśli w którymś weekendzie masz wolną dobę — zamień na długi bieg 16–20 km Z2 (część w tempie HM).",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 10,
-   "minutes": 59
+   "minutes": 65
   },
   {
    "id": "r229",
@@ -3952,8 +3961,8 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 3×3 km @ 4:44/km (tempo HM), przerwa 90 s truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 13,
-   "minutes": 77
+   "kmPlan": 14,
+   "minutes": 75
   },
   {
    "id": "r230",
@@ -3995,10 +4004,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · góra + core (30 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Wyciskanie hantli leżąc — 2 × 8 · RPE 7 · przerwa 90 s\n2. Wiosłowanie hantlem — 2 × 8 / rękę · RPE 7 · przerwa 60 s\n3. Wyciskanie hantli nad głowę — 2 × 8 · RPE 7 · przerwa 60 s\n4. Podciąganie lub ściąganie drążka — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Hip thrust — 2 × 8 · RPE 6–7 (lekko) · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · góra + core (ok. 35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Wyciskanie hantli leżąc — 2 × 8 · RPE 7 · przerwa 90 s\n2. Wiosłowanie hantlem — 2 × 8 / rękę · RPE 7 · przerwa 60 s\n3. Wyciskanie hantli nad głowę — 2 × 8 · RPE 7 · przerwa 60 s\n4. Podciąganie lub ściąganie drążka — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Hip thrust — 2 × 8 · RPE 6–7 (lekko) · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 30
+   "minutes": 35
   },
   {
    "id": "r233",
@@ -4010,10 +4019,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1,2 km @ tempo 10 km 4:25–4:30/km, przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1,2 km @ tempo 10 km 4:23–4:28/km, przerwa 2 min truchtu (Z1). Schłodzenie 2 km Z1–Z2.",
    "intensity": "Tempo 10 km · 166–180 bpm (Z4/Z5) · przerwy Z1",
-   "kmPlan": 11,
-   "minutes": 65
+   "kmPlan": 12.5,
+   "minutes": 70
   },
   {
    "id": "r234",
@@ -4028,7 +4037,7 @@
    "desc": "Spokojny bieg 12 km, równo, możliwa rozmowa. Ostatnie 3 km w Z3. Jeśli w którymś weekendzie masz wolną dobę — zamień na długi bieg 16–20 km Z2 (część w tempie HM).",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 12,
-   "minutes": 71
+   "minutes": 75
   },
   {
    "id": "r235",
@@ -4042,8 +4051,8 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 2×5 km @ 4:44/km (tempo HM), przerwa 3 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 14.5,
-   "minutes": 86
+   "kmPlan": 15,
+   "minutes": 80
   },
   {
    "id": "r236",
@@ -4087,8 +4096,8 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Aktywacja tempa: rozgrzewka 2,5 km Z2 + 2×8 min @ 4:44/km (przerwa 2 min) + 4 przebieżki po 100 m + schłodzenie 1,5 km.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 8,
-   "minutes": 47
+   "kmPlan": 8.5,
+   "minutes": 50
   },
   {
    "id": "r239",
@@ -4103,7 +4112,7 @@
    "desc": "Spokojny bieg 6 km, równo, możliwa rozmowa.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r240",
@@ -4148,7 +4157,7 @@
    "desc": "Rozbieganie dzień przed startem: 4 km Z1–Z2 + 3 przebieżki po 100 m. Pakiet startowy, strój i żele przygotowane. Buty startowe wypróbowane w treningu.",
    "intensity": "Z1 · <137 bpm · ok. 6:30+/km",
    "kmPlan": 4,
-   "minutes": 24
+   "minutes": 30
   },
   {
    "id": "r243",
@@ -4160,8 +4169,8 @@
    "weekType": "ZAWODY",
    "type": "Zawody",
    "shoe": "Mizuno Neo Vista 3",
-   "desc": "ZAWODY POBOCZNE (półmaraton, cel poniżej 1:50): plan 1:47:00 = 5:04/km. km 0–5: 5:08 (kontrola), km 5–16: 5:04 równo, km 16–21: tyle, ile masz sił, ale nie szybciej niż 4:50. Żele: 3 szt. (ok. km 6, 12, 17) + woda co 5 km. Rozgrzewka 10–15 min Z2 + 3 przebieżki. To trening startowy 4 tygodnie przed głównym startem.",
-   "intensity": "Tempo zawodów 5:04/km · ok. 163–172 bpm",
+   "desc": "ZAWODY POBOCZNE (półmaraton, oficjalny cel poniżej 1:50, plan 1:43:30 = 4:55/km): km 0–5: 4:58 (kontrola), km 5–16: 4:55 równo, km 16–21: tyle, ile masz sił, ale nie szybciej niż 4:48. Żele: 3 szt. (ok. km 6, 12, 17) + woda co 5 km. Rozgrzewka 10–15 min Z2 + 3 przebieżki. To trening startowy 4 tygodnie przed głównym startem.",
+   "intensity": "Tempo zawodów 4:55/km · ok. 165–175 bpm",
    "kmPlan": 23,
    "minutes": 136
   },
@@ -4178,7 +4187,7 @@
    "desc": "Spokojny bieg 6 km, równo, możliwa rozmowa. Po starcie: bardzo spokojnie.",
    "intensity": "Z1 · <137 bpm · ok. 6:30+/km",
    "kmPlan": 6,
-   "minutes": 35
+   "minutes": 40
   },
   {
    "id": "r245",
@@ -4193,7 +4202,7 @@
    "desc": "Spokojny bieg 8 km, równo, możliwa rozmowa.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 8,
-   "minutes": 47
+   "minutes": 50
   },
   {
    "id": "r246",
@@ -4207,8 +4216,8 @@
    "shoe": "Joma Hispalis 24",
    "desc": "Rozgrzewka 2 km Z2 + 20 min Z3 równo + 4 przebieżki po 100 m + schłodzenie 2 km.",
    "intensity": "Z3 · 156–165 bpm · ok. 5:05–5:12/km",
-   "kmPlan": 8,
-   "minutes": 47
+   "kmPlan": 8.5,
+   "minutes": 50
   },
   {
    "id": "r247",
@@ -4250,10 +4259,10 @@
    "weekType": "",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · góra + core (30 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Wyciskanie hantli leżąc — 2 × 8 · RPE 7 · przerwa 90 s\n2. Wiosłowanie hantlem — 2 × 8 / rękę · RPE 7 · przerwa 60 s\n3. Wyciskanie hantli nad głowę — 2 × 8 · RPE 7 · przerwa 60 s\n4. Podciąganie lub ściąganie drążka — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Hip thrust — 2 × 8 · RPE 6–7 (lekko) · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
+   "desc": "Siłownia · góra + core (ok. 35 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Wyciskanie hantli leżąc — 2 × 8 · RPE 7 · przerwa 90 s\n2. Wiosłowanie hantlem — 2 × 8 / rękę · RPE 7 · przerwa 60 s\n3. Wyciskanie hantli nad głowę — 2 × 8 · RPE 7 · przerwa 60 s\n4. Podciąganie lub ściąganie drążka — 2 × 6–8 · RPE 7 · przerwa 90 s\n5. Hip thrust — 2 × 8 · RPE 6–7 (lekko) · przerwa 90 s\n6. Plank + pallof press — 2 × 40 s + 2 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 30
+   "minutes": 35
   },
   {
    "id": "r250",
@@ -4265,10 +4274,10 @@
    "weekType": "",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×1 km @ 4:10–4:18/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 9,
-   "minutes": 53
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 4×1 km @ 4:08–4:14/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 9.5,
+   "minutes": 55
   },
   {
    "id": "r251",
@@ -4283,7 +4292,7 @@
    "desc": "Spokojny bieg 12 km, równo, możliwa rozmowa. Ostatnie 3 km w Z3. Jeśli w którymś weekendzie masz wolną dobę — zamień na długi bieg 16–20 km Z2 (część w tempie HM).",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 12,
-   "minutes": 71
+   "minutes": 75
   },
   {
    "id": "r252",
@@ -4297,8 +4306,8 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 3×4 km @ 4:44/km (tempo HM), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 16.5,
-   "minutes": 97
+   "kmPlan": 17.5,
+   "minutes": 90
   },
   {
    "id": "r253",
@@ -4340,10 +4349,10 @@
    "weekType": "TAPER",
    "type": "Siłownia",
    "shoe": "—",
-   "desc": "Siłownia · góra + core (30 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Wyciskanie hantli leżąc — 1 × 8 · RPE 7 · przerwa 90 s\n2. Wiosłowanie hantlem — 1 × 8 / rękę · RPE 7 · przerwa 60 s\n3. Wyciskanie hantli nad głowę — 1 × 8 · RPE 7 · przerwa 60 s\n4. Podciąganie lub ściąganie drążka — 1 × 6–8 · RPE 7 · przerwa 90 s\n5. Hip thrust — 1 × 8 · RPE 6–7 (lekko) · przerwa 90 s\n6. Plank + pallof press — 1 × 40 s + 1 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
+   "desc": "Siłownia · góra + core (ok. 20 min)\nRozgrzewka 8 min: rower/skakanka, mobilność bioder i kostek, 1–2 lekkie serie pierwszego ćwiczenia.\n1. Wyciskanie hantli leżąc — 1 × 8 · RPE 7 · przerwa 90 s\n2. Wiosłowanie hantlem — 1 × 8 / rękę · RPE 7 · przerwa 60 s\n3. Wyciskanie hantli nad głowę — 1 × 8 · RPE 7 · przerwa 60 s\n4. Podciąganie lub ściąganie drążka — 1 × 6–8 · RPE 7 · przerwa 90 s\n5. Hip thrust — 1 × 8 · RPE 6–7 (lekko) · przerwa 90 s\n6. Plank + pallof press — 1 × 40 s + 1 × 10/str. · kontrola · przerwa 45 s\nRPE 8 = 2 powtórzenia w zapasie. Bez upadku mięśniowego. ODCIĄŻENIE: o 1 serię mniej.",
    "intensity": "Siła: RPE 7–8 · HR nieistotne",
    "kmPlan": null,
-   "minutes": 30
+   "minutes": 20
   },
   {
    "id": "r256",
@@ -4355,10 +4364,10 @@
    "weekType": "TAPER",
    "type": "Bieg jakość",
    "shoe": "Joma Hispalis 24",
-   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:10–4:18/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
-   "intensity": "Z5 · 177–200 bpm · ok. 4:10–4:18/km · przerwy Z1",
-   "kmPlan": 10,
-   "minutes": 59
+   "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 5×1 km @ 4:08–4:14/km (Z5), przerwa 2 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
+   "intensity": "Z5 · 177–200 bpm · ok. 4:08–4:14/km · przerwy Z1",
+   "kmPlan": 11,
+   "minutes": 60
   },
   {
    "id": "r257",
@@ -4373,7 +4382,7 @@
    "desc": "Spokojny bieg 10 km, równo, możliwa rozmowa.",
    "intensity": "Z2 · 138–155 bpm · ok. 5:35–6:15/km (tętno ważniejsze niż tempo)",
    "kmPlan": 10,
-   "minutes": 59
+   "minutes": 65
   },
   {
    "id": "r258",
@@ -4387,8 +4396,8 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Rozgrzewka 2,5 km Z2 + 4 przebieżki po 80 m. Główna: 2×4 km @ 4:44/km (tempo HM), przerwa 3 min truchtu (Z1). Schłodzenie 1,5 km Z1–Z2.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 12.5,
-   "minutes": 74
+   "kmPlan": 13,
+   "minutes": 75
   },
   {
    "id": "r259",
@@ -4432,8 +4441,8 @@
    "shoe": "Mizuno Neo Vista 3",
    "desc": "Aktywacja tempa: rozgrzewka 2,5 km Z2 + 2×8 min @ 4:44/km (przerwa 2 min) + 4 przebieżki po 100 m + schłodzenie 1,5 km.",
    "intensity": "Tempo HM 4:44/km · ok. 166–174 bpm (Z4) · przerwy Z1",
-   "kmPlan": 8,
-   "minutes": 47
+   "kmPlan": 8.5,
+   "minutes": 50
   },
   {
    "id": "r262",
@@ -4493,7 +4502,7 @@
    "desc": "Rozbieganie dzień przed startem: 4 km Z1–Z2 + 3 przebieżki po 100 m. Jeśli start jest w sobotę 2.10 — zrób to w piątek, a w sobotę tylko rozgrzewka.",
    "intensity": "Z1 · <137 bpm · ok. 6:30+/km",
    "kmPlan": 4,
-   "minutes": 24
+   "minutes": 30
   },
   {
    "id": "r266",
@@ -4626,7 +4635,7 @@
   "rules": [
    "1. Ciężko i mało powtórzeń (3–6) buduje siłę bez przyrostu masy — to najlepiej przekłada się na ekonomię biegu. Wszystko 2 powtórzenia przed upadkiem (RPE 8).",
    "2. Faza 1: 2 sesje tygodniowo (A: nogi + plecy, B: góra + tylny łańcuch + core). Od fazy 2: 1 sesja tygodniowo wystarcza do utrzymania siły.",
-   "3. Każda sesja ma max 6 ćwiczeń i trwa 30–45 min. Nie dokładaj ćwiczeń — to plan celowo odchudzony.",
+   "3. Każda sesja ma max 6 ćwiczeń i trwa realnie 35–55 min (w fazie siły maks. ok. 55 min, bo ciężkie serie wymagają 2–3 min przerwy). Gdy brakuje czasu, wyrzuć ostatnie ćwiczenie akcesoryjne (plank/pallof), nie skracaj przerw. Nie dokładaj ćwiczeń — to plan celowo odchudzony.",
    "4. Progresja: gdy wszystkie serie wchodzą z RPE ≤ 7 dwa treningi z rzędu, dodaj 2,5–5 kg (nogi) lub 1–2 kg (góra).",
    "5. Tygodnie odciążenia: o 1 serię mniej w każdym ćwiczeniu. 10 dni przed startem nie wprowadzaj nowych ćwiczeń.",
    "6. Górę ciała trenujesz po to, by utrzymać postawę i pracę rąk w końcówce biegu — bez przerostu masy."
@@ -4973,7 +4982,7 @@
     "desc": "Jedna sesja tygodniowo wystarcza do utrzymania siły. Bez nowych ćwiczeń (zakwasy przed meczami!).",
     "sessions": [
      {
-      "title": "Siłownia · całe ciało (40 min)",
+      "title": "Siłownia · całe ciało (ok. 55 min)",
       "exercises": [
        {
         "lp": 1,
@@ -5029,10 +5038,10 @@
    },
    {
     "title": "F2 · tyg. 24–28 · utrzymanie siły (mniej serii)",
-    "desc": "Mniej serii, bez zakwasów, 35 min.",
+    "desc": "Mniej serii, bez zakwasów, ok. 40 min.",
     "sessions": [
      {
-      "title": "Siłownia · całe ciało (35 min)",
+      "title": "Siłownia · całe ciało (ok. 40 min)",
       "exercises": [
        {
         "lp": 1,
@@ -5088,10 +5097,10 @@
    },
    {
     "title": "F3 · tyg. 29–39 · utrzymanie w sezonie (1×/tydz.)",
-    "desc": "Krótko i konkretnie: 30–35 min, tuż po spokojnym biegu lub wieczorem. Tydzień przed startem — pomijasz.",
+    "desc": "Krótko i konkretnie: ok. 40 min, tuż po spokojnym biegu lub wieczorem. Tydzień przed startem — pomijasz.",
     "sessions": [
      {
-      "title": "Siłownia · całe ciało (30–35 min)",
+      "title": "Siłownia · całe ciało (ok. 40 min)",
       "exercises": [
        {
         "lp": 1,
@@ -5150,7 +5159,7 @@
     "desc": "Po weekendowych meczach: górne ciało i core, nogi lekko — nie zabierają świeżości przed jakością we wtorek.",
     "sessions": [
      {
-      "title": "Siłownia · góra + core (30 min)",
+      "title": "Siłownia · góra + core (ok. 35 min)",
       "exercises": [
        {
         "lp": 1,
@@ -5226,7 +5235,7 @@
     "hrTo": 155,
     "pct": "69–78%",
     "purpose": "Baza tlenowa, długie biegi — ok. 80% objętości",
-    "paceF1": "5:45–6:30/km",
+    "paceF1": "6:00–6:40/km",
     "paceF2": "5:40–6:20/km",
     "paceF34": "5:35–6:15/km"
    },
@@ -5236,7 +5245,7 @@
     "hrTo": 165,
     "pct": "78–83%",
     "purpose": "Tempo maratońskie, progresywne końcówki",
-    "paceF1": "5:15–5:25/km",
+    "paceF1": "5:20–5:50/km",
     "paceF2": "5:08–5:18/km",
     "paceF34": "5:05–5:12/km"
    },
@@ -5246,9 +5255,9 @@
     "hrTo": 176,
     "pct": "83–88%",
     "purpose": "Próg, tempo HM i 10 km",
-    "paceF1": "4:50–5:00/km",
-    "paceF2": "4:45–4:55/km",
-    "paceF34": "4:40–4:50/km"
+    "paceF1": "4:45–4:55/km",
+    "paceF2": "4:42–4:52/km",
+    "paceF34": "4:38–4:48/km"
    },
    {
     "zone": "Z5",
@@ -5256,9 +5265,9 @@
     "hrTo": 200,
     "pct": "88–100%",
     "purpose": "VO2max, interwały 400 m–1,5 km",
-    "paceF1": "4:15–4:22/km",
-    "paceF2": "4:12–4:20/km",
-    "paceF34": "4:10–4:18/km"
+    "paceF1": "4:12–4:18/km",
+    "paceF2": "4:10–4:16/km",
+    "paceF34": "4:08–4:14/km"
    }
   ],
   "note": "Niebieskie liczby = Twoje strefy (możesz je poprawić po testach). Z1 podane jako „poniżej 137”.",
@@ -5267,8 +5276,8 @@
    {
     "id": "strefy_B14",
     "label": "Półmaraton poboczny 5.09",
-    "timeSec": 6420,
-    "notes": "Plan z zapasem (cel: poniżej 1:50)"
+    "timeSec": 6210,
+    "notes": "Plan 4:55/km (oficjalny cel: poniżej 1:50)"
    },
    {
     "id": "strefy_B15",
@@ -5292,10 +5301,11 @@
   "tipsTitle": "Jak używać tętna",
   "tips": [
    "• Dni spokojne prowadź TĘTNEM, nie tempem. W upale, po nieprzespanej nocy lub kawie tętno rośnie — wtedy zwolnij.",
-   "• Interwały 1 km: tętno dochodzi do Z5 dopiero w 3.–4. powtórzeniu — pierwsze powtórzenia prowadź tempem.",
+   "• Interwały 1 km: tętno dochodzi do Z5 dopiero w 3.–4. powtórzeniu — prowadź tempem. Z 10 km 11.11 (śr. 172, max 185) wynika, że HRmax jest prawdopodobnie ok. 188–195: górne strefy traktuj jako limit, nie cel.",
    "• Odcinki progowe (Z4): tętno stabilizuje się po 3–4 min; zaczynaj od dolnej połowy Z4.",
    "• Po testach 10 km (11.11, W15, W27) zaktualizuj tempa. Jeśli wynik jest gorszy niż cel, dodaj 5 s/km do tempa Z4/Z5/HM.",
-   "• Tętno spoczynkowe z zegarka: +7 uderzeń przez 3 dni z rzędu albo niski HRV → zamień jakość na Z2."
+   "• Tętno spoczynkowe z zegarka: +7 uderzeń przez 3 dni z rzędu albo niski HRV → zamień jakość na Z2.",
+   "• Tempa Z2 i Z3 w fazie 1 skorygowane po Twoich danych: 06.12 (12 km, 6:23/km, śr. HR 142) i 22.12 (Z3: 5:23–5:48/km przy 159–167 bpm). Tętno ma pierwszeństwo przed tempem; strefy tempa zaktualizujemy po teście w tyg. 15."
   ]
  },
  "shoes": {
@@ -5383,12 +5393,12 @@
     "text": "Km 0–5: 4:46–4:48 (kontrola), km 5–16: 4:44 równo, km 16–21: 4:40–4:44. Tętno w pierwszych 5 km do Z4 (166–172 bpm); po km 16 wolno wejść wyżej."
    },
    {
-    "label": "Strategia < 1:50",
-    "text": "Plan na 1:47:00 (5:04/km). Start poboczny traktuj jako mocny trening 4 tygodnie przed głównym; jeśli forma pozwoli, nie hamuj się przesadnie — ale nie schodź poniżej 4:50 w drugiej połowie."
+    "label": "Strategia startu pobocznego",
+    "text": "Plan na 1:43:30 (4:55/km): km 0–5 po 4:58, potem 4:55, końcówka wg sił, nie szybciej niż 4:48. To mocny trening 4 tygodnie przed głównym startem, nie wyścig życia."
    },
    {
     "label": "Wynik z 11.11",
-    "text": "Jeśli uzyskasz poniżej 45:00 (4:29/km), tempo 4:44 w półmaratonie jest zachowawcze — cel główny możemy zaostrzyć. Jeśli wynik będzie bliżej 46:00, plan zostaje."
+    "text": "10 km w 44:37 (4:28/km, śr. HR 172) daje potencjał ok. 1:38–1:39 po zbudowaniu wytrzymałości. Cel główny: poniżej 1:40; ambitny 1:38–1:39 — decyzja po testach w tyg. 15 i 27."
    },
    {
     "label": "Odstęp między startami",
