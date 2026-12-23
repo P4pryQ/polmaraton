@@ -290,25 +290,14 @@ class Store {
   }
 
   /**
-   * Nasłuch oszczędny dla baterii: sync przy powrocie do aplikacji / do sieci (najwyżej raz na 30 s, gdy nic nie czeka)
-   * i co 5 min tylko, gdy aplikacja jest na ekranie. W tle nie działa żaden zegar.
+   * Nasłuch oszczędny dla baterii: sync tylko po zmianie danych oraz przy powrocie do aplikacji / do sieci
+   * (najwyżej raz na 5 min, gdy nic nie czeka i ostatni sync się udał). Nie działa żaden cykliczny zegar.
    */
   attachLifecycle() {
-    let tick: ReturnType<typeof setInterval> | null = null
     let lastWake = 0
-    const periodic = () => {
-      if (this.gist.token && !this.running && navigator.onLine !== false) void this.autoSync()
-    }
     const onWake = () => {
-      const visible = document.visibilityState === 'visible'
-      if (!visible) {
-        if (tick) clearInterval(tick)
-        tick = null
-        return
-      }
-      if (!tick) tick = setInterval(periodic, 5 * 60_000)
-      if (!this.gist.token) return
-      if (!this.meta.dirty && Date.now() - lastWake < 30_000) return
+      if (document.visibilityState !== 'visible' || !this.gist.token) return
+      if (!this.meta.dirty && this.status === 'ok' && Date.now() - lastWake < 5 * 60_000) return
       lastWake = Date.now()
       void this.autoSync()
     }

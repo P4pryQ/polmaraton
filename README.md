@@ -44,5 +44,5 @@ o ile nie przestawiasz wierszy w Excelu.
 Więcej → Sync / Backup → wklej token (classic z zakresem `gist` albo fine-grained „Gists: Read and write”).
 Gist ID jest opcjonalny: aplikacja sama znajdzie prywatny Gist z plikiem `polmaraton-plan.json` albo go utworzy.
 Zapis lokalny jest natychmiastowy, wysyłka w tle z opóźnieniem ~800 ms, pobieranie przy starcie, powrocie do aplikacji,
-powrocie do sieci i co 60 s. Gdy zmiany są w obu miejscach — status „Konflikt” i wybór „Pobierz z chmury” / „Wyślij do chmury”.
+powrocie do sieci (bez cyklicznego odpytywania). Gdy zmiany są w obu miejscach — status „Konflikt” i wybór „Pobierz z chmury” / „Wyślij do chmury”.
 Eksport/Import JSON zostaje jako backup awaryjny.

@@ -40,6 +40,12 @@ export function dateInTz(d: Date, tz: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d)
 }
 
+/** Powiadomienia idą tylko na telefon z Androidem; starsze wpisy innych urządzeń są pomijane. */
+export const androidOnly = (subs: PushSubscriptionRecord[] | undefined) => (subs ?? []).filter((s) => s.device === 'Android')
+
+/** Ile najdłużej skrypt czeka na swoją porę (limit joba na GitHubie to 6 h). */
+export const MAX_WAIT_MIN = 300
+
 const toMin = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5))
 const fmtKm1 = (v: number) => String(Math.round(v * 10) / 10).replace('.', ',')
 /** 1 trening, 2–4 treningi, 5+ treningów (z wyjątkiem 12–14) */
@@ -47,8 +53,8 @@ const treningi = (n: number) =>
   `${n} ${n === 1 ? 'trening' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'treningi' : 'treningów'}`
 
 /**
- * Którą porę obsłużyć przy tym uruchomieniu harmonogramu: do 60 min przed (skrypt poczeka)
- * albo do 3 h po (opóźniony GitHub). Pomija wyłączone i już wysłane dziś; wybiera najbliższą.
+ * Którą porę obsłużyć przy tym uruchomieniu harmonogramu: do 5 h przed (skrypt poczeka)
+ * albo do 3 h po (GitHub potrafi opóźnić harmonogram o wiele godzin). Pomija wyłączone i już wysłane dziś; wybiera najbliższą.
  */
 export function pickSlot(
   nowMin: number,
@@ -59,7 +65,7 @@ export function pickSlot(
 ): { slot: Slot; waitMin: number } | null {
   const c = SLOTS.filter((slot) => (slot !== 'weekly' || isSunday) && prefs?.[slot] !== false && sent?.[slot] !== today)
     .map((slot) => ({ slot, diff: toMin(SLOT_TIME[slot]) - nowMin }))
-    .filter(({ diff }) => diff <= 60 && diff >= -180)
+    .filter(({ diff }) => diff <= MAX_WAIT_MIN && diff >= -180)
     .sort((a, b) => Math.abs(a.diff) - Math.abs(b.diff))[0]
   return c ? { slot: c.slot, waitMin: Math.max(c.diff, 0) } : null
 }

@@ -35,6 +35,14 @@ draw(192).save(OUT / "icon-192.png")
 draw(512).save(OUT / "icon-512.png")
 draw(512, pad_ratio=0.1, rounded=False).save(OUT / "icon-maskable-512.png")
 draw(180, rounded=False).convert("RGB").save(OUT / "apple-touch-icon.png")
+
+# badge powiadomień: Android bierze z niego tylko przezroczystość, więc biały kształt bez tła
+badge = Image.new("RGBA", (384, 384), (255, 255, 255, 0))
+bd = ImageDraw.Draw(badge)
+bd.arc([32, 48, 352, 368], start=150, end=390, fill=(255, 255, 255, 255), width=44)
+bd.polygon([(160, 140), (160, 280), (270, 210)], fill=(255, 255, 255, 255))
+badge.resize((96, 96), Image.LANCZOS).save(OUT / "badge-96.png", optimize=True)
+
 (OUT / "favicon.svg").write_text(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1220"/>'
     '<path d="M14 44 A22 22 0 1 1 50 44" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>'

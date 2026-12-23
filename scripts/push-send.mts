@@ -1,6 +1,6 @@
-/** Wysyłka Web Push na wszystkie zapisane urządzenia (używane przez notify.mts). */
+/** Wysyłka Web Push na zapisane telefony z Androidem (używane przez notify.mts). */
 import * as webpush from 'web-push'
-import type { PushFile, Reminder } from '../src/lib/reminders'
+import { androidOnly, type PushFile, type Reminder } from '../src/lib/reminders'
 
 /** Zwraca liczbę udanych wysyłek i endpointy wygasłych subskrypcji (do usunięcia z pliku). */
 export async function sendToAll(file: PushFile, msg: Reminder): Promise<{ ok: number; dead: Set<string> }> {
@@ -11,7 +11,8 @@ export async function sendToAll(file: PushFile, msg: Reminder): Promise<{ ok: nu
   )
   const dead = new Set<string>()
   let ok = 0
-  for (const s of file.subscriptions) {
+  const phones = androidOnly(file.subscriptions)
+  for (const s of phones) {
     try {
       await webpush.sendNotification({ endpoint: s.endpoint, keys: s.keys }, JSON.stringify(msg), { TTL: 6 * 3600, urgency: 'high' })
       ok++
@@ -21,6 +22,6 @@ export async function sendToAll(file: PushFile, msg: Reminder): Promise<{ ok: nu
       if (code === 404 || code === 410) dead.add(s.endpoint) // subskrypcja wygasła
     }
   }
-  console.log(`Wysłano „${msg.title}” na ${ok}/${file.subscriptions.length} urządzeń.`)
+  console.log(`Wysłano „${msg.title}” na ${ok}/${phones.length} telefonów.`)
   return { ok, dead }
 }

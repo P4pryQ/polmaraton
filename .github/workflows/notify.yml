@@ -2,11 +2,9 @@ name: Przypomnienia o treningu
 
 on:
   schedule:
-    # Czas UTC. Po dwa uruchomienia na porę (czas zimowy i letni w Polsce);
-    # skrypt sam wybiera właściwe, czeka do 8:00 / 17:00 i nie wysyła dwa razy.
-    - cron: '45 5,6 * * *'
-    - cron: '45 14,15 * * *'
-    - cron: '45 16,17 * * 0' # niedziela 19:00 – podsumowanie tygodnia
+    # Co godzinę, bo GitHub opóźnia harmonogram o wiele godzin i pomija część uruchomień.
+    # Skrypt sam wybiera porę (8:00 / 17:00 / niedziela 19:00), czeka do 5 h i nie wysyła dwa razy.
+    - cron: '17 * * * *'
   workflow_dispatch: # ręcznie = testowe powiadomienie od razu
     inputs:
       slot:
@@ -25,7 +23,7 @@ concurrency:
 jobs:
   notify:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

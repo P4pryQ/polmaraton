@@ -7,9 +7,9 @@
  */
 import { readFileSync } from 'node:fs'
 import { sendToAll } from './push-send.mts'
-import { findGist, readGist, readJsonFile, writeJsonFile } from '../src/lib/gist'
+import { findGist, GistError, readGist, readJsonFile, writeJsonFile } from '../src/lib/gist'
 import { normalizeState } from '../src/lib/model'
-import { buildReminder, dateInTz, pickSlot, PUSH_FILE, SLOT_TIME, SLOTS, type PushFile, type Reminder, type Slot } from '../src/lib/reminders'
+import { androidOnly, buildReminder, dateInTz, pickSlot, PUSH_FILE, SLOT_TIME, SLOTS, type PushFile, type Reminder, type Slot } from '../src/lib/reminders'
 import type { Seed } from '../src/lib/types'
 
 const token = process.env.GIST_TOKEN
@@ -35,8 +35,8 @@ async function main() {
   if (!gistId) throw new Error('Nie znaleziono Gista z danymi – najpierw połącz sync w aplikacji (Więcej → Dane).')
 
   let file = await readJsonFile<PushFile>(token!, gistId, PUSH_FILE)
-  if (!file?.vapid?.publicKey || !file.subscriptions?.length) {
-    console.log('Brak włączonych urządzeń – w aplikacji: Więcej → Powiadomienia → Włącz powiadomienia.')
+  if (!file?.vapid?.publicKey || !androidOnly(file.subscriptions).length) {
+    console.log('Brak telefonu z włączonymi powiadomieniami – w aplikacji na Androidzie: Więcej → Powiadomienia → Włącz powiadomienia.')
     return
   }
   const tz = file.prefs?.tz || 'Europe/Warsaw'
@@ -51,6 +51,9 @@ async function main() {
     if (pick.waitMin > 0) {
       console.log(`Czekam ${pick.waitMin} min do ${SLOT_TIME[slot]}…`)
       await sleep(pick.waitMin * 60_000)
+      // czekanie może trwać godziny – w tym czasie urządzenia i ustawienia mogły się zmienić
+      file = (await readJsonFile<PushFile>(token!, gistId, PUSH_FILE)) ?? file
+      if (file.prefs?.[slot] === false) return console.log(`Powiadomienie ${slot} wyłączono w trakcie czekania.`)
     }
   }
 
@@ -80,6 +83,9 @@ async function main() {
 }
 
 main().catch((e) => {
-  console.error(e instanceof Error ? e.message : e)
+  const hint = e instanceof GistError && (e.status === 401 || e.status === 403)
+    ? ' Podmień sekret GIST_TOKEN: Settings → Secrets and variables → Actions (token classic z zakresem „gist”).'
+    : ''
+  console.error(`::error::${e instanceof Error ? e.message : e}${hint}`)
   process.exit(1)
 })

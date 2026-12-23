@@ -13,7 +13,7 @@ self.addEventListener('push', (event) => {
       tag: d.tag || 'polmaraton',
       renotify: true,
       icon: scope + 'icons/icon-192.png',
-      badge: scope + 'icons/icon-192.png',
+      badge: scope + 'icons/badge-96.png',
       vibrate: [120, 60, 120],
       data: { url: new URL(d.url || './#dzis', scope).href },
     }),

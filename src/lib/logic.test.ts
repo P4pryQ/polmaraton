@@ -105,7 +105,7 @@ describe('analizy', () => {
 
 // ------------------------------------------------------------------ obciążenie, podsumowanie tygodnia, wybór pory
 import { loadLevel, trainingLoad } from './analysis'
-import { buildReminder, pickSlot } from './reminders'
+import { androidOnly, buildReminder, pickSlot } from './reminders'
 import { addDays } from './model'
 
 const run = (id: string, date: string, minutes = 50): Training =>
@@ -151,13 +151,22 @@ describe('wybór pory powiadomienia', () => {
   const T = '2026-12-20'
   const prefs = { morning: true, evening: true, weekly: true, tz: 'Europe/Warsaw' }
   it('7:45 → rano, czekaj 15 min', () => expect(pickSlot(7 * 60 + 45, false, prefs, {}, T)).toEqual({ slot: 'morning', waitMin: 15 }))
-  it('6:45 → za wcześnie', () => expect(pickSlot(6 * 60 + 45, false, prefs, {}, T)).toBeNull())
+  it('2:45 → za wcześnie', () => expect(pickSlot(2 * 60 + 45, false, prefs, {}, T)).toBeNull())
+  it('4:00 → rano, czekaj 4 h', () => expect(pickSlot(4 * 60, false, prefs, {}, T)).toEqual({ slot: 'morning', waitMin: 240 }))
+  it('13:58 (opóźniony GitHub) → czekaj do 17:00', () =>
+    expect(pickSlot(13 * 60 + 58, false, prefs, {}, T)).toEqual({ slot: 'evening', waitMin: 182 }))
   it('8:30 po wysłaniu → nic', () => expect(pickSlot(8 * 60 + 30, false, prefs, { morning: T }, T)).toBeNull())
   it('niedziela 18:45 → podsumowanie, nie spóźnione 17:00', () =>
     expect(pickSlot(18 * 60 + 45, true, prefs, {}, T)).toEqual({ slot: 'weekly', waitMin: 15 }))
   it('w tygodniu 18:45 → spóźnione 17:00, bez podsumowania', () =>
     expect(pickSlot(18 * 60 + 45, false, prefs, { morning: T }, T)?.slot).toBe('evening'))
   it('wyłączone podsumowanie', () => expect(pickSlot(18 * 60 + 45, true, { ...prefs, weekly: false }, { evening: T }, T)).toBeNull())
+})
+
+describe('tylko telefon z Androidem', () => {
+  const sub = (device: string) => ({ endpoint: device, keys: { p256dh: '', auth: '' }, device, createdAt: '' })
+  it('pomija komputer i iPhone', () => expect(androidOnly([sub('Windows'), sub('Android'), sub('iPhone')]).map((s) => s.device)).toEqual(['Android']))
+  it('brak listy → pusto', () => expect(androidOnly(undefined)).toEqual([]))
 })
 
 describe('podsumowanie tygodnia', () => {

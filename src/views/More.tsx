@@ -559,6 +559,18 @@ function NotificationsPage() {
   }
   const subscribed = !!endpoint && !!file?.subscriptions.some((s) => s.endpoint === endpoint)
 
+  if (!sup.android) {
+    return (
+      <div>
+        <H1>Powiadomienia</H1>
+        <Card className="mt-3 space-y-2 p-4">
+          <p className="text-sm font-semibold text-slate-100">Powiadomienia działają tylko na telefonie z Androidem.</p>
+          <p className="text-xs leading-relaxed text-slate-400">Otwórz aplikację na telefonie i włącz je w Więcej → Powiadomienia.</p>
+        </Card>
+      </div>
+    )
+  }
+
   if (!sup.standalone) {
     return (
       <div>
@@ -651,7 +663,7 @@ function NotificationsPage() {
         <p>1. Repozytorium → <b>Settings → Secrets and variables → Actions → New repository secret</b>: nazwa <code className="rounded bg-slate-800 px-1 text-orange-200">GIST_TOKEN</code>, wartość: ten sam token co w Dane.</p>
         <p>2. Zakładka <b>Actions → „Przypomnienia o treningu” → Run workflow</b> – przyjdzie testowe powiadomienie.</p>
         <p className="text-xs text-slate-500">Jeśli powiadomienia nie przychodzą: Ustawienia Androida → Aplikacje → Półmaraton (lub Chrome) → Powiadomienia włączone, a w Bateria → „Bez ograniczeń”.</p>
-        <p className="text-xs text-slate-500">Harmonogram GitHuba bywa opóźniony o kilka–kilkanaście minut; skrypt startuje wcześniej i czeka do pełnej godziny.</p>
+        <p className="text-xs text-slate-500">Harmonogram GitHuba bywa opóźniony nawet o kilka godzin; skrypt startuje co godzinę i czeka na swoją porę, ale pojedyncze powiadomienie może się spóźnić.</p>
       </Card>
     </div>
   )

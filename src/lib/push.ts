@@ -1,6 +1,6 @@
 /** Subskrypcja Web Push na urządzeniu + plik konfiguracji w prywatnym Giście. */
 import { store } from './store'
-import { PUSH_FILE, type PushFile } from './reminders'
+import { androidOnly, PUSH_FILE, type PushFile } from './reminders'
 
 const b64url = (buf: ArrayBuffer) =>
   btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
@@ -41,11 +41,11 @@ export async function promptInstall(): Promise<boolean> {
 
 export function pushSupport() {
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''
-  const ios = /iPhone|iPad|iPod/.test(ua)
+  const android = /Android/.test(ua)
   const standalone = typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as unknown as { standalone?: boolean }).standalone === true)
   const supported = typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
   const permission = typeof Notification !== 'undefined' ? Notification.permission : 'default'
-  return { ios, standalone, supported, permission }
+  return { android, standalone, supported, permission }
 }
 
 /** Para kluczy VAPID wygenerowana w przeglądarce (P-256). Prywatny trafia tylko do prywatnego Gista. */
@@ -64,16 +64,6 @@ export async function loadPushFile(): Promise<PushFile | null> {
   return store.readExtra<PushFile>(PUSH_FILE)
 }
 
-async function deviceName() {
-  const ua = navigator.userAgent
-  if (/iPhone/.test(ua)) return 'iPhone'
-  if (/iPad/.test(ua)) return 'iPad'
-  if (/Android/.test(ua)) return 'Android'
-  if (/Mac/.test(ua)) return 'Mac'
-  if (/Windows/.test(ua)) return 'Windows'
-  return 'Urządzenie'
-}
-
 export async function currentSubscription(): Promise<PushSubscription | null> {
   if (!('serviceWorker' in navigator)) return null
   const reg = await navigator.serviceWorker.ready
@@ -81,6 +71,7 @@ export async function currentSubscription(): Promise<PushSubscription | null> {
 }
 
 export async function enablePush(): Promise<PushFile> {
+  if (!pushSupport().android) throw new Error('Powiadomienia działają tylko na telefonie z Androidem.')
   if (!pushSupport().standalone) throw new Error('Powiadomienia działają tylko w zainstalowanej aplikacji – otwórz ją z ikony na ekranie głównym.')
   const perm = await Notification.requestPermission()
   if (perm !== 'granted') throw new Error('Brak zgody na powiadomienia w przeglądarce/systemie.')
@@ -100,8 +91,8 @@ export async function enablePush(): Promise<PushFile> {
   if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
   const json = sub.toJSON() as { endpoint: string; keys: { p256dh: string; auth: string } }
   file.subscriptions = [
-    ...file.subscriptions.filter((s) => s.endpoint !== json.endpoint),
-    { endpoint: json.endpoint, keys: json.keys, device: await deviceName(), createdAt: new Date().toISOString() },
+    ...androidOnly(file.subscriptions).filter((s) => s.endpoint !== json.endpoint),
+    { endpoint: json.endpoint, keys: json.keys, device: 'Android', createdAt: new Date().toISOString() },
   ]
   await store.writeExtra(PUSH_FILE, file)
   return file
@@ -131,5 +122,5 @@ export async function showLocal(title: string, body: string) {
   const perm = await Notification.requestPermission()
   if (perm !== 'granted') throw new Error('Brak zgody na powiadomienia.')
   const reg = await navigator.serviceWorker.ready
-  await reg.showNotification(title, { body, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'preview', data: { url: './#dzis' } })
+  await reg.showNotification(title, { body, icon: 'icons/icon-192.png', badge: 'icons/badge-96.png', tag: 'preview', data: { url: './#dzis' } })
 }
