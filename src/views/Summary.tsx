@@ -117,6 +117,16 @@ export function LoadCard({ load, compact }: { load: TrainingLoad; compact?: bool
           <div>Bezpiecznie 0,8–1,3. Powyżej 1,5 wyraźnie rośnie ryzyko przeciążenia.</div>
         </div>
       )}
+      <details className="mt-2">
+        <summary className="cursor-pointer list-none text-[11px] font-semibold text-slate-400">Z czego to jest liczone? ▾</summary>
+        <div className="mt-1 space-y-1 text-[11px] text-slate-400">
+          <p>Suma z ostatnich 7 dni (z dzisiejszym) ÷ średnia tygodniowa, czyli suma z 28 dni podzielona przez 4. Wynik 1,00 = trenujesz tyle co zwykle.</p>
+          <p>{load.ratioRpe != null
+            ? 'Teraz liczone z wysiłku: RPE × minuty każdego treningu. Treningi bez wpisanego RPE są pomijane.'
+            : 'Liczone z km w Twoich wpisach. Od 4 treningów z RPE w ciągu 28 dni decyduje wysiłek: RPE × minuty.'}</p>
+          <p>Przy historii krótszej niż 4 tygodnie wynik bywa zawyżony.</p>
+        </div>
+      </details>
     </Card>
   )
 }
