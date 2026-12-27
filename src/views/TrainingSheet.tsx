@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Sheet } from '../components/Sheet'
 import { WorkoutDesc, ZoneText } from '../components/Workout'
 import {
-  Button, Label, NumberField, Segmented, SelectField, StatusPill, TextArea, TextField, TimeField, TypeBadge, WeekTypeBadge, cx,
+  Button, Label, MinutesField, NumberField, Segmented, SelectField, StatusPill, TextArea, TextField, TimeField, TypeBadge, WeekTypeBadge, cx,
 } from '../components/ui'
 import { checkRun, isQuality, riegel, parseGoal, DEFAULT_TEST_GOAL, toEasyPatch, warningSignals, type Check } from '../lib/analysis'
 import { useDerived } from '../lib/derived'
@@ -149,7 +149,7 @@ function EditSheet({ id, initialTab, onClose, onSwitch }: { id: string; initialT
             </button>
           )}
           {!NO_TIME.has(t.type) && (
-            <TimeField optional label="Czas całego treningu" placeholder="h:mm:ss lub mm:ss" value={log.timeSec} onChange={(v) => L({ timeSec: v })} />
+            <MinutesField label="Czas całego treningu" placeholder="np. 75" value={log.timeSec} onChange={(v) => L({ timeSec: v })} />
           )}
           <EffortPicker rpe={log.rpe ?? null} feel={log.feel ?? null} onChange={L} />
           <RunCheckBox t={t} />

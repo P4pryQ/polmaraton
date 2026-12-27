@@ -170,6 +170,48 @@ export function TimeField({ label, value, onChange, optional, placeholder = 'h:m
   )
 }
 
+/** Liczy się tylko część przed separatorem: "52,5" -> 52 min */
+const minToSec = (t: string) => parseInt(t, 10) * 60 || null
+
+/** Czas podawany w pełnych minutach; zapis w sekundach, w polu podgląd h:mm:ss (puste = brak). */
+export function MinutesField({ label, value, onChange, placeholder }: {
+  label?: string; value: number | null | undefined; onChange: (sec: number | null) => void; placeholder?: string
+}) {
+  const toText = (sec: number | null | undefined) => (sec != null ? String(Math.round(sec / 60)) : '')
+  const [text, setText] = useState(toText(value))
+  useEffect(() => {
+    if (minToSec(text) !== (value ?? null)) setText(toText(value))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value])
+  return (
+    <label className="block">
+      {label && <Label>{label}</Label>}
+      <div className="relative">
+        <input
+          className={cx(inputCls, 'min-h-12 pr-32 tabular-nums')}
+          inputMode="numeric"
+          enterKeyHint="done"
+          autoComplete="off"
+          maxLength={3}
+          onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
+          onBlur={() => setText(toText(value))}
+          value={text}
+          placeholder={placeholder}
+          onChange={(e) => {
+            // separator zostaje w polu do wyjścia, inaczej "52,5" wpisywane po znaku dałoby 525
+            const t = e.target.value.replace(/[^\d.,:]/g, '')
+            setText(t)
+            onChange(minToSec(t))
+          }}
+        />
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm tabular-nums text-slate-400">
+          min{value != null && <> = <b className="text-slate-200">{fmtHms(value)}</b></>}
+        </span>
+      </div>
+    </label>
+  )
+}
+
 export function SelectField({ label, value, onChange, options }: {
   label?: string; value: string; onChange: (v: string) => void; options: (string | { value: string; label: string })[]
 }) {
